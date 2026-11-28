@@ -679,6 +679,47 @@ button.mrow.cc{border-radius:8px;padding:6px 4px}button.mrow.cc:hover{background
 @media(min-width:901px){#side .side-foot{padding-bottom:58px}#chatbtn{bottom:22px!important}}
 .scr.dk .jn small,.scr.dk .jn.t small,.scr.dk .jn.y small{color:#FCEFA5!important;opacity:1}
 .scr.dk .jn.p small{color:#4B154A!important}
+/* ===== 2090 light layer (28 Nov): glass panels, glow numbers, story line ===== */
+body{background:#F7F4FA;background-image:radial-gradient(900px 600px at 85% -10%,rgba(255,198,41,.22),transparent 60%),radial-gradient(800px 700px at -10% 30%,rgba(121,65,127,.16),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(180,141,184,.22),transparent 60%),linear-gradient(rgba(75,21,74,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(75,21,74,.05) 1px,transparent 1px);background-size:auto,auto,auto,56px 56px,56px 56px;background-attachment:fixed}
+#bgfx{opacity:.3}
+h1,h2,h3{color:var(--plum)}
+/* light glass side navigation */
+#side{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-color:rgba(75,21,74,.1)!important;color:var(--tx);box-shadow:1px 0 0 rgba(255,255,255,.9) inset,10px 0 40px -24px rgba(75,21,74,.35)}
+#side .brand b{color:var(--plum)}#side .brand span{color:#79417F}
+#side .brand img{filter:drop-shadow(0 0 10px rgba(121,65,127,.45))}
+#side #ctx{background:rgba(255,255,255,.75);border-color:rgba(75,21,74,.1)}#side #ctx dt{color:#79417F}#side #ctx dd{color:var(--plum)}
+#side #nav button{color:var(--plum)}#side #nav button i{background:#F1E9F3;color:var(--plum)}
+#side #nav button:hover{background:#fff;color:var(--plum)}
+#side #nav button.on{background:#fff;color:var(--plum);box-shadow:inset 3px 0 0 #FFC629,0 8px 24px -12px rgba(255,198,41,.9)}
+#side #nav button.on i{background:#FFC629;color:#4B154A;box-shadow:0 0 12px rgba(255,198,41,.8)}
+#side .side-foot{color:var(--mut)}#side .side-foot button{color:var(--plum);border-color:rgba(75,21,74,.2)}
+@media(max-width:900px){#side{box-shadow:0 6px 18px rgba(75,21,74,.15)}#side #nav button.on{box-shadow:inset 0 -3px 0 #FFC629;background:#fff}}
+.sidx{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9)}
+.sidx a{background:#fff!important;color:var(--plum)!important;border-color:rgba(75,21,74,.12)!important}
+.sidx a b{color:#79417F!important}.sidx a:hover{background:#FFF6DA!important;border-color:#FFC629!important}
+/* glass panels everywhere */
+.scr,.card,.pn,.panel{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 50px -24px rgba(75,21,74,.28)!important;border-radius:22px}
+.one{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(14px);border-color:rgba(255,255,255,.9)}
+/* screen 1: light instead of dark */
+.scr.dk{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,246,218,.7))!important;color:var(--tx);box-shadow:0 1px 0 #fff inset,0 30px 70px -30px rgba(121,65,127,.45)!important}
+.scr.dk::before{background-image:radial-gradient(rgba(75,21,74,.08) 1px,transparent 1.2px)}
+.scr.dk .sq h2{background:linear-gradient(90deg,#4B154A,#B0569F 55%,#E3A400);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.scr.dk .sl{color:var(--plum)}
+.eyeb{color:#79417F;text-shadow:none}
+.scr.dk .jn.t{background:#fff;color:var(--plum);border:1px solid rgba(75,21,74,.14)}.scr.dk .jn.t span{border-color:rgba(75,21,74,.3);color:#79417F}
+.scr.dk .jn.p{background:linear-gradient(160deg,#4B154A,#79417F);border:1px solid rgba(255,198,41,.6);color:#fff;box-shadow:0 0 30px -6px rgba(121,65,127,.6)}
+.scr.dk .jn small,.scr.dk .jn.t small,.scr.dk .jn.y small{color:#6B5A70!important}
+.scr.dk .jn.p small{color:#FCEFA5!important}.scr.dk .jn.p b{color:#fff}
+.scr.dk .jl{filter:drop-shadow(0 0 5px rgba(255,198,41,.9))}
+/* accents keep plum, softened */
+.need div{background:rgba(255,255,255,.8)!important;color:var(--plum);border:1px solid rgba(255,198,41,.5);box-shadow:0 14px 34px -18px rgba(255,198,41,.8)}
+.need div b{color:var(--plum)}.need div small{color:var(--mut)}
+/* glowing headline numbers */
+.big,.miss5 b,.el4 b,.t5c b,.cpc b,.kpi b,.num b{text-shadow:0 0 22px rgba(255,198,41,.75),0 0 2px rgba(255,198,41,.6)}
+/* story line: glowing progress line down the right edge */
+#storyl{position:fixed;top:0;right:0;width:3px;height:100vh;z-index:30;pointer-events:none;background:rgba(75,21,74,.06)}
+#storyl i{display:block;width:100%;height:0;background:linear-gradient(#FFC629,#B48DB8,#FFC629);box-shadow:0 0 10px rgba(255,198,41,.9);border-radius:2px}
+@media print{#storyl{display:none}}
 </style></head><body>
 <aside id="side"><div class="brand"><img src="../ims-program/assets/mark.png" alt="KALAM"><div><b>KALAM</b><span>Command Center</span></div></div>
 <div id="ctx"></div><nav id="nav" aria-label="Pages"></nav>
@@ -1794,7 +1835,8 @@ function go(id,noScroll){if(!RENDER[id])id='ov';cur=id;const pg=PAGES.find(p=>p.
  $$('.orb').forEach(o=>{o.classList.remove('ping');void o.offsetWidth;o.classList.add('ping')});
  if(location.hash.slice(1)!=id)history.replaceState(null,'','#'+id);document.title=`${pg.t} · KALAM Command Center`;
  if(!noScroll)window.scrollTo(0,0);if(id=='map')requestAnimationFrame(()=>mapSelect(mapSel));if(id=='ops')renderProc();if(id=='opm'){const f=document.getElementById('opmf');if(f){f.loading='eager';f.onload=()=>{fitOpm();setTimeout(fitOpm,1500)};fitOpm();}}if(id=='ov')renderSmap()}
-function init(){
+function storyLine(){let s=document.getElementById('storyl');if(!s){s=document.createElement('div');s.id='storyl';s.setAttribute('aria-hidden','true');s.innerHTML='<i></i>';document.body.appendChild(s)}const i=s.firstChild;const u=()=>{const H=document.documentElement.scrollHeight-innerHeight;i.style.height=(H>0?Math.min(100,scrollY/H*100):100)+'%'};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}
+function init(){storyLine();
  $('#nav').innerHTML=PAGES.map((p,i)=>`<button data-s="${p.id}"><i>${i+1}</i>${p.n}</button>`).join('');
  $('#main').innerHTML=PAGES.map(p=>`<section class="page" id="${p.id}"><p class="one"><b>In one sentence:</b> ${p.one}</p>${RENDER[p.id]()}</section>`).join('');plainify($('#main'));
  buildKB();$('#csug').innerHTML=['Where do we stand on COPC?','Why are calls abandoned?','How much time did MasterWord save?','What is wrong with the payment cycle?','Which team model is recommended?'].map(s=>`<button>${s}</button>`).join('');
