@@ -1229,7 +1229,8 @@ const PAGES=[
  {id:'gptw',one:'Great Place to Work asks staff, in a private survey, how it feels to work here. KALAM has not run that survey yet, so this page shows what we know and what is missing.',t:'Great Place to Work',n:'GPTW',h:330,here:'GPTW Trust Model',work:'Baseline survey (I10)',link:'HR, all managers',next:'KALAM Way'},
  {id:'kw',one:'KALAM Way is KALAM’s own written way of working. This page shows what is written down, what is really used, and what is missing.',t:'KALAM Way',n:'KALAM Way',h:285,here:'KALAM Way',work:'Operations book (I9)',link:'HR, Operations',next:'Transformation map'},
  {id:'map',one:'Tap any box to see how one change links a company goal to the teams doing the work and the benefit we expect.',t:'Transformation map',n:'Map',h:45,here:'Transformation map',work:'Payment cycle example',link:'Ops · Finance · HR · Tech',next:'Operations & IMS'},
- {id:'ops',one:'Operations is where the daily interpreting work happens. This page shows its problem areas, which tasks a computer can take over, and how each process works today and after the change.',t:'Operations & IMS',n:'Operations',h:310,here:'Operations & IMS (Phase 1)',work:'Automation & AI 2027',link:'Operations + partners',next:'Delivered projects'},
+ {id:'ops',one:'Operations is where the daily interpreting work happens. This page shows its problem areas, which tasks a computer can take over, and how each process works today and after the change.',t:'Operations & IMS',n:'Operations',h:310,here:'Operations & IMS (Phase 1)',work:'Automation & AI 2027',link:'Operations + partners',next:'Operations projects'},
+ {id:'opm',one:'The 8 IMS operations projects: where each one stands, the proof it is needed, and how it grows talking minutes.',t:'Operations projects',n:'Ops projects',h:310,here:'IMS operations projects',work:'8 projects, 3 critical',link:'Operations, WFM, QA, HR',next:'Delivered projects'},
  {id:'proj',one:'Work already done, what it changed, and how sure we are about each number.',t:'Delivered projects',n:'Delivered',h:150,here:'Delivered projects',work:'MasterWord automation',link:'IMS, Recruitment, IT',next:'Roadmap & benefits'},
  {id:'road',one:'The order of the work in 2027 and 2028, who runs it, and the decisions management still has to make.',t:'Roadmap & benefits',n:'Roadmap',h:205,here:'Roadmap 2027–2028',work:'Phase 1: baseline',link:'Executive sponsor',next:'References'},
  {id:'ref',one:'Where every number on this site comes from.',t:'References',n:'References',h:240,here:'Sources',work:'Official vs internal',link:'All pages',next:'Management overview'}];
@@ -1782,15 +1783,17 @@ const PRX=new RegExp('\\b('+PLAIN.map(p=>p[0]).join('|')+')\\b','g'),PM=Object.f
 function plainify(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{if(n.parentElement.closest('#ref dl,script,style'))return;const v=n.nodeValue;if(!PRX.test(v))return;PRX.lastIndex=0;n.nodeValue=v.replace(PRX,(m,_,off)=>{let r=PM[m];const ac=/^[A-Z]{2,}s?$/.test(m);if(ac?(off==0||/[.:!?]\s*$/.test(v.slice(0,off))):m[0]!=m[0].toLowerCase())r=r[0].toUpperCase()+r.slice(1);return r})})}
 
+function pOpm(){return `<iframe id="opmf" src="ops-projects.html?embed=1" title="IMS operations projects" loading="lazy" style="width:100%;border:0;display:block;min-height:900px;border-radius:18px;background:transparent"></iframe>`}
+function fitOpm(){const f=document.getElementById('opmf');if(!f)return;try{const d=f.contentDocument;if(d&&d.body)f.style.height=Math.max(600,d.body.offsetHeight)+'px'}catch(e){}}
 // ================= SHELL =================
-const RENDER={ov:pOv,copc:pCopc,gptw:pGptw,kw:pKw,map:pMap,ops:pOps,proj:pProj,road:pRoad,ref:pRef};
+const RENDER={ov:pOv,copc:pCopc,gptw:pGptw,kw:pKw,map:pMap,ops:pOps,opm:pOpm,proj:pProj,road:pRoad,ref:pRef};
 let cur='ov';
 function go(id,noScroll){if(!RENDER[id])id='ov';cur=id;const pg=PAGES.find(p=>p.id==id);
  $$('.page').forEach(s=>s.classList.toggle('on',s.id==id));$$('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.s==id);if(b.dataset.s==id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  document.documentElement.style.setProperty('--h',pg.h);$('#ctx').innerHTML=`<dl><dt>You are here</dt><dd>${pg.here}</dd><dt>Working on</dt><dd>${pg.work}</dd><dt>Connected</dt><dd>${pg.link}</dd><dt>Next</dt><dd>${pg.next}</dd></dl>`;
  $$('.orb').forEach(o=>{o.classList.remove('ping');void o.offsetWidth;o.classList.add('ping')});
  if(location.hash.slice(1)!=id)history.replaceState(null,'','#'+id);document.title=`${pg.t} · KALAM Command Center`;
- if(!noScroll)window.scrollTo(0,0);if(id=='map')requestAnimationFrame(()=>mapSelect(mapSel));if(id=='ops')renderProc();if(id=='ov')renderSmap()}
+ if(!noScroll)window.scrollTo(0,0);if(id=='map')requestAnimationFrame(()=>mapSelect(mapSel));if(id=='ops')renderProc();if(id=='opm'){const f=document.getElementById('opmf');if(f){f.loading='eager';f.onload=()=>{fitOpm();setTimeout(fitOpm,1500)};fitOpm();}}if(id=='ov')renderSmap()}
 function init(){
  $('#nav').innerHTML=PAGES.map((p,i)=>`<button data-s="${p.id}"><i>${i+1}</i>${p.n}</button>`).join('');
  $('#main').innerHTML=PAGES.map(p=>`<section class="page" id="${p.id}"><p class="one"><b>In one sentence:</b> ${p.one}</p>${RENDER[p.id]()}</section>`).join('');plainify($('#main'));
