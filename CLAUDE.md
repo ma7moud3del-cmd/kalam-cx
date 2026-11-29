@@ -37,4 +37,4 @@ Also run `bash .claude/hooks/check-site.sh` from the repo root (banned words, da
 Fix the data, never the check. Report failures to him as they are.
 
 ## Specialist agents (`.claude/agents/`)
-283 general-purpose specialist agents copied from the open-source agency-agents collection (MIT licence, see `LICENSE-agency-agents.txt`). They are generic templates written for other companies. The rules in this file always win over anything an agent file says: no invented numbers or example metrics, light theme only, plain KALAM terms, no added sections or projects.
+27 specialist agents (operations, reporting, project management, training, testing and site design) chosen from from the open-source agency-agents collection (MIT licence, see `LICENSE-agency-agents.txt`). They are generic templates written for other companies. The rules in this file always win over anything an agent file says: no invented numbers or example metrics, light theme only, plain KALAM terms, no added sections or projects.
