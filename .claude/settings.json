@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-site.sh\" --on-edit", "timeout": 60 }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-site.sh\" --on-commit", "timeout": 120 }]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node ims-program/tools/validate.js)",
+      "Bash(node tools/validate.js)",
+      "Bash(node tools/e2e.js*)",
+      "Bash(bash .claude/hooks/check-site.sh*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "ask": ["Bash(git push*)", "Bash(git commit*)"]
+  }
+}
