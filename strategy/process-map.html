@@ -258,6 +258,8 @@ footer a{color:var(--plum)}
 .cfx em{font-style:normal;font-size:11.5px;padding:3px 8px;border-radius:7px;background:var(--plum4);color:var(--plum);font-weight:600}
 .cfx em.nl{background:none;color:var(--mut);font-weight:400}.cfx.none{background:none}
 .cfl{display:none;width:100%;font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.cl{display:none}.bf .bm{display:none}.rowx em.pn{width:24px;height:24px;padding:0;display:inline-grid;place-items:center;border-radius:50%;background:var(--plum);color:#fff;font-weight:800}
+.tapme{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--plum);background:var(--y);padding:5px 12px;border-radius:20px}
 .rowx em.k{background:#FFF6DA;color:#5a3d00}
 @media(max-width:760px){.cfk{grid-template-columns:1fr}.cfh{display:none}.cfr{grid-template-columns:1fr}.cfl{display:block}}
 /* drill-down */
@@ -294,7 +296,7 @@ footer a{color:var(--plum)}
 <section id="top"><div class="wrap">
  <span class="mono">IMS Operations · Process map</span>
  <h1>Every process, step by step.<br><em>Where it hurts, what is wasted, what COPC expects.</em></h1>
- <p class="lead">Each process in IMS operations is mapped from start to finish. On every step we mark the pain we have evidence for, the type of waste (Lean), the kind of automation it needs, and where today's way of working conflicts with COPC. Steps we have no evidence for are marked <b>not assessed</b>.</p>
+ <span class="tapme">Tap anything for the detail</span>
  <div class="kpis" id="kpis"></div>
  </div></section>
 
@@ -302,33 +304,33 @@ footer a{color:var(--plum)}
 
 <section id="issues"><div class="wrap">
  <span class="mono">The issues, gathered</span><h2><span id="pcount">34</span> pain points. 6 real issues.</h2>
- <p class="lead">Every pain point on the map belongs to one of these six. Fix the six and the pain points go with them.</p>
+ 
  <div class="sumbar" id="sumbar"></div>
  <div class="iss" id="iss"></div>
 </div></section>
 
 <section id="conf"><div class="wrap">
  <span class="mono">COPC · KALAM Way · Great Place to Work</span><h2>Where the 6 issues conflict with our 3 frameworks</h2>
- <p class="lead">Each issue checked against COPC CX Standard R8.0, the KALAM Way values and the Great Place to Work trust dimensions. Tap any cell to see the pain points behind it.</p>
+ 
  <div class="cfk" id="cfk"></div>
  <div class="glass cfm" id="cfm"></div>
- <p class="note">COPC links come from the steps on the map. KALAM Way and Great Place to Work links are our reading, to confirm with management. The Great Place to Work Trust Index has not been measured yet, so this shows where each issue is likely to be felt, not a survey result.</p>
+ <p class="note">KALAM Way and Great Place to Work links: our reading, to confirm. Trust Index not yet measured.</p>
 </div></section>
 
 
 <section id="lean"><div class="wrap">
  <span class="mono">Lean</span><h2>The 8 wastes in IMS operations</h2>
- <p class="lead">Lean asks one question of every step: does it add value for the client or the interpreter, or is it waste? Here is what we found on the <span id="nsteps">55</span> steps.</p>
+ <span id="nsteps" hidden></span>
  <div class="lw" id="lw"></div>
  <div class="glass va"><div class="lgd"><span><i style="background:#4B154A"></i>Steps with waste</span><span><i style="background:#E3D2E7"></i>Clean steps</span><span><i class="hatch"></i>Not assessed</span></div><div id="va"></div></div>
- <p class="note">A step can show more than one waste. "Clean" means no waste was found in the evidence we have, not that the step is proven perfect.</p>
+ 
 </div></section>
 <div id="more">
 <section id="hot"><div class="wrap">
  <span class="mono">One-second view</span><h2>The 3 processes that hurt most</h2>
  <div class="top3" id="top3"></div>
  <div class="glass rank"><div class="lgd"><span><i style="background:#4B154A"></i>Pain points</span><span><i style="background:#FFC629"></i>COPC conflicts seen</span><span><i class="hatch"></i>Steps not assessed (unknown)</span></div><div id="rank"></div></div>
- <p class="note">Ranked by pain points + COPC conflicts seen on each process's steps. Grey stripes are steps we have not checked yet, so a short bar can still hide problems. Tap a row to open its map.</p>
+ 
 </div></section>
 
 <section id="stripsec"><div class="wrap">
@@ -345,7 +347,7 @@ footer a{color:var(--plum)}
 <section id="heat"><div class="wrap">
  <div class="legend" id="legend"></div>
  <span class="mono">Overview</span><h2>Where the problems sit</h2>
- <p class="lead">Darker means more marks on that process. Tap a process name to jump to its map.</p>
+ 
  <div class="glass hm"><table class="hmt" id="hmt"></table></div>
 </div></section>
 
@@ -354,7 +356,7 @@ footer a{color:var(--plum)}
  <div class="two">
   <div class="glass panel"><h3>Waste found, by type</h3><p class="s">Number of steps showing each of the 8 Lean wastes</p><div id="wbars"></div></div>
   <div class="glass panel"><h3>What each step needs</h3><p class="s">Only steps with a pain or waste</p><div class="donut"><svg id="dn" viewBox="0 0 200 200"></svg><div class="dl" id="dl"></div></div>
-   <p class="note">AI never decides on its own: in every AI step, a person checks and decides.</p></div>
+   <p class="note">AI suggests, a person decides.</p></div>
  </div>
 </div></section>
 
@@ -366,7 +368,7 @@ footer a{color:var(--plum)}
 
 <section id="copc"><div class="wrap">
  <span class="mono">COPC CX Standard R8.0</span><h2>Where today's way of working conflicts with COPC</h2>
- <p class="lead">This is our internal reading of the standard against the evidence, not an official COPC assessment.</p>
+ <p class="note">Our reading, not an official COPC assessment.</p>
  <div class="glass panel" style="margin-top:18px"><h3>Conflicts by COPC item</h3><p class="s">Yellow = gap seen in evidence · striped = not assessed</p><div id="cbars"></div></div>
  <div class="cl" id="cl"></div>
 </div></section>
@@ -499,10 +501,9 @@ $('#legend').innerHTML=`<span><i class="mk pain">!</i>Pain point</span><span><i 
 function card(p,i){return `<article class="glass proc" id="p-${p.id}"><div class="ph"><div class="n">${i+1}</div><div><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p></div><div class="tags">${p.st.filter(s=>s.pain).length?`<span>${p.st.filter(s=>s.pain).length} pain points</span>`:''}${p.st.filter(s=>s.c).length?`<span style="background:#FFE9A6">${p.st.filter(s=>s.c).length} COPC</span>`:''}${p.st.filter(s=>s.ev==='N').length?`<span class="ev">${p.st.filter(s=>s.ev==='N').length} not assessed</span>`:''}</div></div>
  <div class="flow">${p.st.map(s=>`<div class="st ${isHot(s)?'hot':''} ${s.ev==='N'&&!isHot(s)?'nas':''}" data-o="s:${p.id}|${esc(s.s)}"><h4><small>${esc(s.who)}</small>${esc(s.s)}</h4>
   <div class="mks">${s.pain?'<span class="mk pain">!</span>':''}${s.w.map(k=>`<span class="mk w" title="${W[k][0]}">${k}</span>`).join('')}${isHot(s)?mkA(s.a):''}${s.c?`<span class="mk c">C ${s.c[0]}</span>`:''}${s.ev==='N'?'<span class="mk na">?</span>':''}</div>
-  ${s.pain?`<p><b>${esc(s.pain)}</b></p>`:''}${s.d?`<p>${s.d}</p>`:''}${s.w.length?`<p>Waste: ${s.w.map(k=>W[k][0].toLowerCase()).join(', ')}</p>`:''}
-  ${s.c?`<div class="cc"><b>COPC ${s.c[0]} ${COPC[s.c[0]]||''}:</b> ${esc(s.c[1])}</div>`:''}
+  ${s.pain?`<p><b>${esc(s.pain)}</b></p>`:''}
   <span class="ev">${{D:'Evidence: data',S:'Evidence: management description',N:'Not assessed'}[s.ev]}</span></div>`).join('')}</div>
- <div class="ask"><b>QUESTION FOR YOU</b>${esc(p.q)}</div></article>`}
+ </article>`}
 function sel(f){document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.f===f||(f!=='all'&&x.dataset.f==='all'&&false)));$('#procs').innerHTML=P.map((p,i)=>f==='all'||f===p.id?card(p,i):'').join('')}
 $('#filters').innerHTML=`<button class="on" data-f="all">All ${P.length}</button>`+P.map((p,i)=>`<button data-f="${p.id}">${i+1}. ${esc(p.t)}</button>`).join('');
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.f)});sel('all');
@@ -556,9 +557,9 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  const WHY=window.WHY={onb:'more ready interpreters',wfm:'more calls answered',del:'fewer failed calls',pre:'every booked session delivered',qa:'better calls, supported staff',cmp:'same complaint not repeated',sup:'supervisor time back for people',rep:'one trusted number, less copying',pay:'paid right and on time',ret:'inactive interpreters back on calls',cli:'no forgotten requests',aut:'work that does not stop'};
  const rows=SC.map(r=>({...r,g:GM[r.p.id]}));
  const tot=G.map((_,i)=>rows.filter(r=>r.g.includes(i+1)).reduce((a,r)=>a+r.pain,0));const mx=Math.max(...tot);
- const h=`<section id="goals"><div class="wrap"><span class="mono">The 5 company goals</span><h2>Fix these issues, reach the goals</h2><p class="lead">Each goal shows how many pain points stand in its way, and which process fixes unlock it (biggest first).</p>
+ const h=`<section id="goals"><div class="wrap"><span class="mono">The 5 company goals</span><h2>Fix these issues, reach the goals</h2>
  <div class="gls">${G.map((g,i)=>{const ps=rows.filter(r=>r.g.includes(i+1)).sort((a,b)=>b.pain-a.pain);return `<div class="glass gc ${i===0?'g1':''}"><span class="gn">${i+1}</span><h3>${g[0]}</h3><p class="gs">${g[1]}</p><div class="gbar"><i data-w="${tot[i]/mx*100}"></i></div><div class="gt"><b>${tot[i]}</b> pain points in the way</div><div class="gp">${ps.map(r=>`<div class="gpi ${r.g[0]===i+1?'pri':''}" data-j="${r.p.id}" data-tip="<b>${esc(r.p.t)}</b><br>Fixing it means ${esc(WHY[r.p.id])}.<br>${r.pain} pain points${r.g[0]===i+1?' · main goal':''}"><span>${r.i+1}</span>${esc(r.p.t)}<em>${r.pain}</em></div>`).join('')}</div></div>`}).join('')}</div>
- <p class="note">Bold border = this is the process's main goal. A process can help more than one goal. These are cause-and-effect links, to be measured, not promised figures. Growth is measured in talking minutes. The 5 goals and the KALAM Way values (Client Commitment, Integrity, Collaboration, Excellence, Continuous Learning &amp; Adaptability) stay as agreed with management.</p></div></section>`;
+ <p class="note">Bold = main goal. Growth = talking minutes.</p></div></section>`;
  document.getElementById('hot').insertAdjacentHTML('afterend',h);
  $('#goals').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
  setTimeout(()=>document.querySelectorAll('.gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
@@ -586,7 +587,7 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  <div class="bk">${ks.map((k,i)=>`<div class="glass bkc"><b>${cnt[i]}</b><span class="bt">${BK[k][0]}</span><span class="bs">${BK[k][1]}</span><div class="gbar"><i data-w="${cnt[i]/mx*100}"></i></div><span class="bs">processes</span></div>`).join('')}</div>
  <div class="glass bmx"><table class="bmt"><thead><tr><th class="l">Process</th>${ks.map(k=>`<th>${BK[k][0]}</th>`).join('')}</tr></thead><tbody>${ord.map(id=>{const p=P.find(x=>x.id===id);return `<tr data-j="${id}"><td class="l">${esc(p.t)}</td>${ks.map(k=>{const on=B[id].k.indexOf(k);return `<td>${on>-1?`<span class="bd ${on===0?'b1':''}" data-tip="<b>${esc(p.t)}</b><br>${BK[k][0]}${on===0?' (main benefit)':''}"></span>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>
  <div class="bfa">${ord.map(id=>{const p=P.find(x=>x.id===id),b=B[id];return `<div class="glass bf" data-j="${id}"><h3>${esc(p.t)}</h3><div class="ba"><div class="bn"><span>TODAY</span>${esc(b.now)}</div><svg viewBox="0 0 30 20" class="arr"><path d="M2 10h22M18 4l7 6-7 6" fill="none" stroke="#79417F" stroke-width="2.4"/></svg><div class="bn af"><span>AFTER</span>${esc(b.after)}</div></div><div class="bm"><span>Measured by</span> ${esc(b.m)}</div><div class="bm"><span>Starting point</span> <b>${esc(b.base)}</b> · Target: awaiting approval</div><div class="bkt">${b.k.map((k,i)=>`<em class="${i===0?'b1':''}">${BK[k][0]}</em>`).join('')}</div></div>`}).join('')}</div>
- <p class="note">Benefits are cause and effect, shown so they can be measured, not promised figures. Time saved, errors prevented and talking minutes are counted separately. No money values: targets are set after management approval.</p></div></section>`;
+ <p class="note">No money values. Targets after approval.</p></div></section>`;
  document.getElementById('goals').insertAdjacentHTML('afterend',h);
  $('#benefits').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
  setTimeout(()=>document.querySelectorAll('#benefits .gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
@@ -607,16 +608,16 @@ $('#pcount').textContent=allSt.filter(s=>s.pain).length;
  $('#sumbar').innerHTML=ISS.map((x,i)=>`<i style="width:${x.ref.length/tot*100}%;background:${shades[i]}" data-tip="<b>${i+1}. ${esc(x.t)}</b><br>${x.ref.length} of ${tot} pain points">${i+1} · ${x.ref.length}</i>`).join('');
  $('#iss').innerHTML=ISS.map((x,i)=>`<div class="glass ic"><span class="no">${i+1}</span><div class="hd"><div class="pc"><div><b>${x.ref.length}</b><small>PAIN POINTS</small></div></div><h3>${esc(x.t)}</h3></div>
   <div class="pf">${x.proof}</div>
-  <div class="rowx"><span>WHERE</span>${procs(i).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
+  <div class="rowx"><span>WHERE</span>${procs(i).map(t=>`<em class="pn" data-tip="${esc(t)}">${P.findIndex(p=>p.t===t)+1}</em>`).join('')}</div>
   <div class="rowx"><span>GOALS</span>${x.g.map(n=>`<em>${n}. ${G5[n-1]}</em>`).join('')}</div>
-  <div class="rowx"><span>COPC</span>${x.copc.map(c=>`<em class="c">${c} ${COPC[c]||''}</em>`).join('')}</div>
+  <div class="rowx"><span>COPC</span>${x.copc.map(c=>`<em class="c" data-tip="${esc(COPC[c]||'')}">${c}</em>`).join('')}</div>
   <div class="fx2"><div><span>TODAY</span>${esc(x.now)}</div><div class="af"><span>AFTER</span>${esc(x.after)}</div></div></div>`).join('');
  false&&$('#morebtn').addEventListener('click',()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'Show the full detail: 12 processes, charts and COPC ▾':'Hide the detail ▴';if(!m.hidden){document.querySelectorAll('#more .bx i,#more .gbar i,#more .wb i').forEach(i=>i.style.width=i.dataset.w+'%')}});}
 
 // ---------- Lean ----------
 {const EX={D:'Payment errors found only when interpreters complain',O:'16 report files built, one trusted number missing',Wt:'Payment slips a month when the acceptance deadline is missed',T:'Interpreters idle while 1 in 4 calls are abandoned',H:'Payment fixes go back and forth by message',I:'46 corrective actions open with no closure tracking',M:'Supervisors pull numbers from several files by hand',X:'ACM checks the payment file line by line'};
  const ISSW={};const wk=Object.keys(W);
- $('#lw').innerHTML=wk.map(k=>{const st=allSt.filter(s=>s.w.includes(k));const ps=[...new Set(st.map(s=>s.p.t))];return `<div class="glass lwc ${st.length?'':'zero'}"><span class="cn">${st.length} <small>step${st.length===1?"":"s"}</small></span><h3><span class="mk w">${k}</span>${W[k][0]}</h3><span class="m">${W[k][1]} · ${ps.length} process${ps.length===1?'':'es'}</span><div class="ex" data-tip="${esc(ps.join(' · '))}"><b>EXAMPLE</b>${esc(EX[k])}</div></div>`}).join('');
+ $('#lw').innerHTML=wk.map(k=>{const st=allSt.filter(s=>s.w.includes(k));const ps=[...new Set(st.map(s=>s.p.t))];return `<div class="glass lwc ${st.length?'':'zero'}"><span class="cn">${st.length} <small>step${st.length===1?"":"s"}</small></span><h3><span class="mk w">${k}</span>${W[k][0]}</h3><span class="m">${W[k][1]} · ${ps.length} process${ps.length===1?'':'es'}</span></div>`}).join('');
  const rows=P.map((p,i)=>({p,i,w:p.st.filter(s=>s.w.length).length,c:p.st.filter(s=>!s.w.length&&s.ev!=='N').length,n:p.st.filter(s=>!s.w.length&&s.ev==='N').length})).sort((a,b)=>b.w/b.p.st.length-a.w/a.p.st.length);
  const mx=Math.max(...rows.map(r=>r.p.st.length));
  $('#va').innerHTML=rows.map(r=>`<div class="rk-row" data-j="${r.p.id}"><span class="nm"><i>${r.i+1}</i>${esc(r.p.t)}</span><div class="bx">${r.w?`<i style="background:#4B154A" data-w="${r.w/mx*100}" data-tip="${r.w} of ${r.p.st.length} steps with waste"></i>`:''}${r.c?`<i style="background:#E3D2E7" data-w="${r.c/mx*100}" data-tip="${r.c} clean steps"></i>`:''}${r.n?`<i class="hatch" data-w="${r.n/mx*100}" data-tip="${r.n} not assessed"></i>`:''}</div><span class="tot">${Math.round(r.w/r.p.st.length*100)}%</span></div>`).join('');
@@ -645,7 +646,7 @@ const issueOf=s=>ISS.findIndex(x=>x.ref.some(r=>r[0]===s.p.id&&r[1]===s.s));
   .map(c=>`<div class="glass cfc" data-o="${c[4]}"><span class="mono">${c[0]}</span><b>${c[1]}</b><span class="t">${c[2]}</span><span class="s">${c[3]}</span></div>`).join('');
  const cell=(i,k,items)=>`<div class="cfx ${items.length?'':'none'}" data-o="x:${i}|${k}"><span class="cfl">${{C:'COPC',K:'KALAM Way',G:'Great Place to Work'}[k]}</span>${items.length?items.map(t=>`<em>${esc(t)}</em>`).join(''):'<em class="nl">No clear link found</em>'}</div>`;
  $('#cfm').innerHTML=`<div class="cfh"><span>Issue</span><span>COPC</span><span>KALAM Way</span><span>Great Place to Work</span></div>`+ISS.map((x,i)=>{const n=issSteps(i);const dc=n.filter(s=>s.c).length;
-  return `<div class="cfr"><div class="cfi" data-o="i:${i}"><span class="no">${i+1}</span><b>${esc(x.t)}</b><small>${n.length} pain points · ${dc} break COPC directly</small></div>${cell(i,'C',x.copc.map(c=>c+' '+(COPC[c]||'').replace(' (mapping to confirm)','')))}${cell(i,'K',FX[i].kw.map(k=>k[0]))}${cell(i,'G',FX[i].gp.map(k=>k[0]))}</div>`}).join('');
+  return `<div class="cfr"><div class="cfi" data-o="i:${i}"><span class="no">${i+1}</span><b>${esc(x.t)}</b><small>${n.length} pain points · ${dc} break COPC directly</small></div>${cell(i,'C',x.copc)}${cell(i,'K',FX[i].kw.map(k=>k[0]))}${cell(i,'G',FX[i].gp.map(k=>k[0]))}</div>`}).join('');
  // add KALAM Way + GPTW rows to the issue cards
  document.querySelectorAll('#iss .ic').forEach((c,i)=>{c.dataset.o='i:'+i;const rs=c.querySelectorAll('.rowx');const last=rs[rs.length-1];
   last.insertAdjacentHTML('afterend',`<div class="rowx"><span>KALAM WAY</span>${FX[i].kw.map(k=>`<em class="k" data-o="kv:${esc(k[0])}">${esc(k[0])}</em>`).join('')||'<em>—</em>'}</div><div class="rowx"><span>GPTW</span>${FX[i].gp.map(k=>`<em class="k" data-o="gp:${k[0]}">${k[0]}</em>`).join('')||'<em>No clear link</em>'}</div>`);
@@ -728,11 +729,11 @@ const ACT=[
 {const PH=['Now','Next','Later'],PHS=['Start first: no new tools needed','After the first wins','Needs data first'];const sh=['#4B154A','#5E2A5D','#79417F','#8F5A94','#A576A9','#B48DB8'];
  const needs=[...new Set(ACT.map(a=>a.need).filter(n=>!/^None/.test(n)))];
  const html=`<section id="plan"><div class="wrap"><span class="mono">The plan</span><h2>What we will do, how, and what we need from you</h2>
- <p class="lead">${ACT.length} actions answer the 6 issues. Tap any action for how, who, the measure and its starting point.</p>
+ 
  <div class="pq">${[['What will we do?',ACT.length+' actions','k:act'],['How?','4 steps, in order','k:how'],['Who?',new Set(ACT.map(a=>a.own)).size+' owners','k:own'],['What do you need from us?',needs.length+' decisions','k:need'],['How will we know?','1 measure per action','k:meas']].map(q=>`<div class="glass pqc" data-o="${q[2]}"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('')}</div>
  <div class="hw">${[['1','Measure','Know the starting point'],['2','Write the process','One agreed way'],['3','Simple rules','Checks run by themselves'],['4','AI suggests','A person decides']].map(h=>`<div class="glass hwc" data-o="k:how"><i>${h[0]}</i><b>${h[1]}</b><span>${h[2]}</span></div>`).join('<span class="hwa">→</span>')}</div>
  <div class="lanes">${PH.map((p,k)=>`<div class="glass lane"><h3>${p}<small>${PHS[k]}</small></h3>${ACT.map((a,j)=>a.ph===k?`<div class="ac" data-o="ac:${j}" style="border-left-color:${sh[a.i]}"><span class="ai">Issue ${a.i+1}</span><b>${esc(a.t)}</b><small>${esc(a.own)}</small></div>`:'').join('')}</div>`).join('')}</div>
- <p class="note">Now, Next and Later are a proposed order. Dates and targets are set after management approval. Every action is a proposal; the MasterWord automation itself is in progress. No money values.</p>
+ <p class="note">Proposed order. Dates and targets after approval. No money values.</p>
  </div></section>`;
  document.getElementById('conf').insertAdjacentHTML('afterend',html);
  const row=(a,j)=>`<div class="dst" data-o="ac:${j}"><div class="dsh"><b>${esc(a.t)}</b><small>${['Now','Next','Later'][a.ph]} · ${esc(a.own)} · Issue ${a.i+1}</small></div></div>`;
