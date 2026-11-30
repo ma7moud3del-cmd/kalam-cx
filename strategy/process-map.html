@@ -236,9 +236,8 @@ footer a{color:var(--plum)}
  <p class="lead">Every pain point on the map belongs to one of these six. Fix the six and the pain points go with them.</p>
  <div class="sumbar" id="sumbar"></div>
  <div class="iss" id="iss"></div>
- <button class="more-btn" id="morebtn">Show the full detail: 12 processes, charts and COPC ▾</button>
 </div></section>
-<div id="more" hidden>
+<div id="more">
 <section id="hot"><div class="wrap">
  <span class="mono">One-second view</span><h2>The 3 processes that hurt most</h2>
  <div class="top3" id="top3"></div>
@@ -521,7 +520,7 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
   <div class="rowx"><span>GOALS</span>${x.g.map(n=>`<em>${n}. ${G5[n-1]}</em>`).join('')}</div>
   <div class="rowx"><span>COPC</span>${x.copc.map(c=>`<em class="c">${c} ${COPC[c]||''}</em>`).join('')}</div>
   <div class="fx2"><div><span>TODAY</span>${esc(x.now)}</div><div class="af"><span>AFTER</span>${esc(x.after)}</div></div></div>`).join('');
- $('#morebtn').addEventListener('click',()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'Show the full detail: 12 processes, charts and COPC ▾':'Hide the detail ▴';if(!m.hidden){document.querySelectorAll('#more .bx i,#more .gbar i,#more .wb i').forEach(i=>i.style.width=i.dataset.w+'%')}});}
+ false&&$('#morebtn').addEventListener('click',()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'Show the full detail: 12 processes, charts and COPC ▾':'Hide the detail ▴';if(!m.hidden){document.querySelectorAll('#more .bx i,#more .gbar i,#more .wb i').forEach(i=>i.style.width=i.dataset.w+'%')}});}
 
 if(window.parent!==window&&window.ResizeObserver){new ResizeObserver(()=>{try{parent.fitAi&&parent.fitAi()}catch(e){}}).observe(document.body)}
 </script>
