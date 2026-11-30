@@ -217,18 +217,19 @@ footer a{color:var(--plum)}
 @media (max-width:1000px){.iss{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.iss{grid-template-columns:1fr}.sumbar i{font-size:0}}
 
-.dm{padding:18px;margin-top:16px;overflow-x:auto}
-.dmt{width:100%;border-collapse:separate;border-spacing:6px;min-width:860px;font-size:12px}
-.dmt th{font-size:11px;color:var(--plum);text-align:left;padding:4px 6px}
-.dmt th span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--plum);color:#fff;font-weight:800;margin-right:6px}
-.dmt th small{display:block;font-weight:500;color:var(--mut);font-size:10.5px;margin-top:2px}
-.dmt td{vertical-align:top;padding:9px 10px;border-radius:10px;background:#F6F1F7;line-height:1.35;color:var(--ink)}
-.dmt td.l{background:#fff;border:1px solid var(--line);font-weight:700;color:var(--plum);width:170px}
-.dmt td.l small{display:block;font-weight:500;color:var(--mut);margin-top:3px}
-.dmt td.dn{background:var(--plum4);border-left:4px solid var(--plum)}
-.dmt td.pt{background:#fff;border-left:4px dashed var(--plum2)}
-.dmt td .sx{display:block;font-size:9.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;color:var(--plum2);margin-bottom:3px}
-.dmt td b{color:var(--plum)}
+
+.lw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.lwc{padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.lwc .cn{font-size:36px;font-weight:800;color:var(--plum);line-height:1}
+.lwc .cn small{font-size:12px;font-weight:500;color:var(--mut)}
+.lwc h3{margin:0;font-size:15px;color:var(--plum);display:flex;align-items:center;gap:8px}
+.lwc .m{font-size:11.5px;color:var(--mut)}
+.lwc .ex{font-size:12px;line-height:1.4;padding:8px 10px;border-radius:10px;background:#FFF8E0;border-left:3px solid var(--y);margin-top:auto}
+.lwc .ex b{display:block;font-size:9.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;color:var(--plum2)}
+.lwc.zero{opacity:.55}
+.va{padding:20px;margin-top:16px}
+@media (max-width:900px){.lw{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.lw{grid-template-columns:1fr}}
 .emb body:before,.emb body:after{display:none}.emb body{background:transparent}.emb section:first-child{padding-top:10px}
 </style></head>
 <body>
@@ -251,11 +252,13 @@ footer a{color:var(--plum)}
  <div class="iss" id="iss"></div>
 </div></section>
 
-<section id="lss"><div class="wrap">
- <span class="mono">Lean Six Sigma · DMAIC</span><h2>How each issue is proven, fixed and kept fixed</h2>
- <p class="lead">Lean shows the waste on each step (8 wastes, marked on every process map below). Six Sigma gives each issue the same five stages. A solid border means the stage is done, a dashed border means it is started, and plain means not started.</p>
- <div class="glass dm"><table class="dmt" id="dmt"></table></div>
- <p class="note">Analyze lines are <b>likely causes to test</b>, not proven causes. No stage is shown as done before it really is.</p>
+
+<section id="lean"><div class="wrap">
+ <span class="mono">Lean</span><h2>The 8 wastes in IMS operations</h2>
+ <p class="lead">Lean asks one question of every step: does it add value for the client or the interpreter, or is it waste? Here is what we found on the 55 steps.</p>
+ <div class="lw" id="lw"></div>
+ <div class="glass va"><div class="lgd"><span><i style="background:#4B154A"></i>Steps with waste</span><span><i style="background:#E3D2E7"></i>Clean steps</span><span><i class="hatch"></i>Not assessed</span></div><div id="va"></div></div>
+ <p class="note">A step can show more than one waste. "Clean" means no waste was found in the evidence we have, not that the step is proven perfect.</p>
 </div></section>
 <div id="more">
 <section id="hot"><div class="wrap">
@@ -284,7 +287,7 @@ footer a{color:var(--plum)}
 </div></section>
 
 <section id="waste"><div class="wrap">
- <span class="mono">Lean Six Sigma</span><h2>Waste and automation across all steps</h2>
+ <span class="mono">Lean</span><h2>Waste and automation across all steps</h2>
  <div class="two">
   <div class="glass panel"><h3>Waste found, by type</h3><p class="s">Number of steps showing each of the 8 Lean wastes</p><div id="wbars"></div></div>
   <div class="glass panel"><h3>What each step needs</h3><p class="s">Only steps with a pain or waste</p><div class="donut"><svg id="dn" viewBox="0 0 200 200"></svg><div class="dl" id="dl"></div></div>
@@ -543,16 +546,15 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
   <div class="fx2"><div><span>TODAY</span>${esc(x.now)}</div><div class="af"><span>AFTER</span>${esc(x.after)}</div></div></div>`).join('');
  false&&$('#morebtn').addEventListener('click',()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'Show the full detail: 12 processes, charts and COPC ▾':'Hide the detail ▴';if(!m.hidden){document.querySelectorAll('#more .bx i,#more .gbar i,#more .wb i').forEach(i=>i.style.width=i.dataset.w+'%')}});}
 
-// ---------- DMAIC ----------
-{const D=[
- ['Too much done by hand',['dn','Defined: 10 pain points across 5 processes'],['','Manual hours per process per month: TBM (ask each team for one week)'],['','Likely cause to test: systems not connected, no single data source'],['','One data source; checks and counts run by themselves'],['','Monthly count of manual hours; alert if it rises']],
- ['Problems found too late',['dn','Defined: errors reach clients and interpreters first'],['pt','Baseline: <b>148</b> complaints by cause (QA log). Payment errors per cycle: TBM'],['','Pareto of causes; test where a check before hand-off is missing'],['','Pre-shift tech check; payment check before upload'],['','Monthly Pareto of complaint causes; payment errors per cycle']],
- ['No owner, no follow-up',['dn','Defined: issues tracked in messages and memory'],['pt','Baseline: <b>46</b> open corrective actions; <b>10 of 79</b> inactive (one team)'],['','Likely cause to test: no shared tracker with owner and date'],['','One tracker: owner, due date, days open'],['','Weekly review of items open more than 7 days']],
- ['Interpreters not where the calls are',['dn','Defined: calls abandoned while interpreters idle'],['pt','Baseline: <b>25%</b> abandoned, all clients (1 Oct – 8 Nov). By language × hour: TBM'],['','Compare demand vs scheduled interpreters by language and hour'],['','Schedule by language and hour (AI suggests, WFM decides)'],['','Weekly chart: abandoned by language']],
- ['No written routine or targets',['dn','Defined: each supervisor works their own way'],['pt','Baseline: coaching <b>31%</b> of required (Oct, one team)'],['','Likely cause to test: supervisor time goes to admin (ask for a rough split)'],['pt','Playbook v0.2 written; waiting for management and HR approval'],['','Weekly coaching coverage review']],
- ['Work depends on one person',['dn','Defined: working automation on one personal account'],['pt','Baseline: <b>0 of 1</b> automations with a backup person'],['','Likely cause to test: no company route to approve and own automations'],['','Company account, runbook, trained backup'],['','Monthly test run without the original owner']]];
- const H=[['D','Define','The problem, in one line'],['M','Measure','Starting point'],['A','Analyze','Why it happens'],['I','Improve','The fix'],['C','Control','How it stays fixed']];
- $('#dmt').innerHTML=`<thead><tr><th>Issue</th>${H.map(h=>`<th><span>${h[0]}</span>${h[1]}<small>${h[2]}</small></th>`).join('')}</tr></thead><tbody>${D.map((r,i)=>`<tr><td class="l">${i+1}. ${esc(r[0])}<small>${r.slice(1).filter(c=>c[0]==='dn').length} of 5 done · ${r.slice(1).filter(c=>c[0]==='pt').length} started</small></td>${r.slice(1).map((c,j)=>`<td class="${c[0]}"><span class="sx">${H[j][1].toUpperCase()}</span>${c[1]}</td>`).join('')}</tr>`).join('')}</tbody>`;}
+// ---------- Lean ----------
+{const EX={D:'Payment errors found only when interpreters complain',O:'16 report files built, one trusted number missing',Wt:'Payment slips a month when the acceptance deadline is missed',T:'Interpreters idle while 1 in 4 calls are abandoned',H:'Payment fixes go back and forth by message',I:'46 corrective actions open with no closure tracking',M:'Supervisors pull numbers from several files by hand',X:'ACM checks the payment file line by line'};
+ const ISSW={};const wk=Object.keys(W);
+ $('#lw').innerHTML=wk.map(k=>{const st=allSt.filter(s=>s.w.includes(k));const ps=[...new Set(st.map(s=>s.p.t))];return `<div class="glass lwc ${st.length?'':'zero'}"><span class="cn">${st.length} <small>step${st.length===1?"":"s"}</small></span><h3><span class="mk w">${k}</span>${W[k][0]}</h3><span class="m">${W[k][1]} · ${ps.length} process${ps.length===1?'':'es'}</span><div class="ex" data-tip="${esc(ps.join(' · '))}"><b>EXAMPLE</b>${esc(EX[k])}</div></div>`}).join('');
+ const rows=P.map((p,i)=>({p,i,w:p.st.filter(s=>s.w.length).length,c:p.st.filter(s=>!s.w.length&&s.ev!=='N').length,n:p.st.filter(s=>!s.w.length&&s.ev==='N').length})).sort((a,b)=>b.w/b.p.st.length-a.w/a.p.st.length);
+ const mx=Math.max(...rows.map(r=>r.p.st.length));
+ $('#va').innerHTML=rows.map(r=>`<div class="rk-row" data-j="${r.p.id}"><span class="nm"><i>${r.i+1}</i>${esc(r.p.t)}</span><div class="bx">${r.w?`<i style="background:#4B154A" data-w="${r.w/mx*100}" data-tip="${r.w} of ${r.p.st.length} steps with waste"></i>`:''}${r.c?`<i style="background:#E3D2E7" data-w="${r.c/mx*100}" data-tip="${r.c} clean steps"></i>`:''}${r.n?`<i class="hatch" data-w="${r.n/mx*100}" data-tip="${r.n} not assessed"></i>`:''}</div><span class="tot">${Math.round(r.w/r.p.st.length*100)}%</span></div>`).join('');
+ $('#va').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
+ setTimeout(()=>document.querySelectorAll('#va .bx i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
 
 if(window.parent!==window&&window.ResizeObserver){new ResizeObserver(()=>{try{parent.fitAi&&parent.fitAi()}catch(e){}}).observe(document.body)}
 </script>
