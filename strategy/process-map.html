@@ -192,6 +192,30 @@ footer a{color:var(--plum)}
 .bkt{display:flex;gap:5px;flex-wrap:wrap}.bkt em{font-style:normal;font-size:10.5px;padding:3px 7px;border-radius:7px;background:var(--plum4);color:var(--plum)}.bkt em.b1{background:var(--plum);color:#fff}
 @media (max-width:1000px){.bk{grid-template-columns:repeat(3,1fr)}.bfa{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.bk{grid-template-columns:1fr 1fr}.bfa{grid-template-columns:1fr}}
+
+.iss{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.ic{padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.ic .no{position:absolute;right:14px;top:2px;font-size:70px;font-weight:800;color:rgba(75,21,74,.07);line-height:1}
+.ic .hd{display:flex;align-items:center;gap:12px}
+.ic .pc{flex:none;width:58px;height:58px;border-radius:16px;background:var(--plum);color:#fff;display:grid;place-items:center;text-align:center;line-height:1}
+.ic .pc b{font-size:24px;font-weight:800;display:block}.ic .pc small{font-size:8.5px;letter-spacing:.05em;opacity:.85}
+.ic h3{margin:0;font-size:17px;color:var(--plum);line-height:1.25;padding-right:34px}
+.ic .pf{font-size:12.5px;line-height:1.4;padding:10px 12px;border-radius:12px;background:#FFF8E0;border-left:4px solid var(--y);color:var(--ink)}
+.ic .pf b{color:var(--plum)}
+.ic .rowx{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px}
+.ic .rowx>span:first-child{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.08em;color:var(--plum2);width:58px;flex:none}
+.ic .rowx em{font-style:normal;padding:3px 8px;border-radius:7px;background:var(--plum4);color:var(--plum)}
+.ic .rowx em.c{background:#FFE9A6}
+.ic .fx2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.ic .fx2 div{font-size:11.5px;line-height:1.35;padding:8px 10px;border-radius:10px;background:#F4EEF6}
+.ic .fx2 div.af{background:var(--plum);color:#fff}
+.ic .fx2 span{display:block;font-size:9px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;color:var(--plum2);margin-bottom:2px}.ic .fx2 .af span{color:var(--y)}
+.sumbar{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin-top:18px}
+.sumbar i{display:grid;place-items:center;color:#fff;font-style:normal;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;cursor:pointer}
+.more-btn{display:block;margin:28px auto 0;font:inherit;font-size:14px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid var(--plum2);background:#fff;color:var(--plum);cursor:pointer;box-shadow:0 10px 24px -14px rgba(75,21,74,.6)}
+.more-btn:hover{background:var(--plum);color:#fff}
+@media (max-width:1000px){.iss{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.iss{grid-template-columns:1fr}.sumbar i{font-size:0}}
 .emb body:before,.emb body:after{display:none}.emb body{background:transparent}.emb section:first-child{padding-top:10px}
 </style></head>
 <body>
@@ -203,10 +227,18 @@ footer a{color:var(--plum)}
  <h1>Every process, step by step.<br><em>Where it hurts, what is wasted, what COPC expects.</em></h1>
  <p class="lead">Each process in IMS operations is mapped from start to finish. On every step we mark the pain we have evidence for, the type of waste (Lean), the kind of automation it needs, and where today's way of working conflicts with COPC. Steps we have no evidence for are marked <b>not assessed</b>.</p>
  <div class="kpis" id="kpis"></div>
- <div class="legend" id="legend"></div>
+ </div></section>
+
+
+
+<section id="issues"><div class="wrap">
+ <span class="mono">The issues, gathered</span><h2>34 pain points. 6 real issues.</h2>
+ <p class="lead">Every pain point on the map belongs to one of these six. Fix the six and the pain points go with them.</p>
+ <div class="sumbar" id="sumbar"></div>
+ <div class="iss" id="iss"></div>
+ <button class="more-btn" id="morebtn">Show the full detail: 12 processes, charts and COPC ▾</button>
 </div></section>
-
-
+<div id="more" hidden>
 <section id="hot"><div class="wrap">
  <span class="mono">One-second view</span><h2>The 3 processes that hurt most</h2>
  <div class="top3" id="top3"></div>
@@ -226,6 +258,7 @@ footer a{color:var(--plum)}
 </div></section>
 
 <section id="heat"><div class="wrap">
+ <div class="legend" id="legend"></div>
  <span class="mono">Overview</span><h2>Where the problems sit</h2>
  <p class="lead">Darker means more marks on that process. Tap a process name to jump to its map.</p>
  <div class="glass hm"><table class="hmt" id="hmt"></table></div>
@@ -253,6 +286,7 @@ footer a{color:var(--plum)}
  <div class="cl" id="cl"></div>
 </div></section>
 
+</div>
 </main>
 <div id="tip"></div>
 <footer><div class="wrap">Evidence: <b>D</b> = from data (IMS dashboard 1 Oct – 8 Nov 2026; QA Complaint Log Dec 2023 – 10 Nov 2026; coaching log, one team, Sep – 9 Nov 2026; seats file, one team, 3 Nov 2026; pre-scheduled sessions sheet; October paid-hours file; MasterWord run report 23 Nov 2026). <b>S</b> = described by IMS management (payment cycle 26 Nov 2026; MasterWord manual effort estimate). <b>N</b> = not assessed yet. COPC item names: COPC CX Standard Release 8.0, Contact Centers v1.0. Lean wastes: the 8 standard wastes (defects, overproduction, waiting, unused talent, handoffs, backlog, motion, extra processing). No financial figures on this page. &nbsp;·&nbsp; <a href="./" target="_top">Strategy site</a></div></footer>
@@ -468,6 +502,26 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  document.getElementById('goals').insertAdjacentHTML('afterend',h);
  $('#benefits').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
  setTimeout(()=>document.querySelectorAll('#benefits .gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
+
+// ---------- 6 issues ----------
+{const G5=['Talking minutes','Cost & efficiency','People & morale','Client satisfaction','Quality & excellence'];
+ const ISS=[
+  {t:'Too much done by hand',ref:[['onb','Collect applicant files'],['pre','Entered in the sheet'],['pre','Assign interpreter'],['pre','Monthly count'],['sup','Pull numbers'],['sup','End-of-day report'],['rep','Export from systems'],['rep','Combine in files'],['pay','Hours report (day 4–5)'],['pay','ACM validates']],proof:'<b>16</b> separate report files; payment hours and session counts built by hand.',copc:['3.12'],g:[2,5],now:'Copy, paste and check by hand',after:'One data source; checks run by themselves'},
+  {t:'Problems found too late',ref:[['del','Pre-shift tech check'],['del','Interpretation'],['del','Privacy (HIPAA)'],['cmp','Logged in QA log'],['cmp','Classify cause'],['pay','Upload tasks (day 7)'],['pay','Transfer (day 12)']],proof:'<b>148</b> complaints (camera 40, technical 27, HIPAA 22); payment errors found when interpreters complain.',copc:['3.8','3.13'],g:[4,5],now:'Client or interpreter finds the error',after:'Checked before it reaches them'},
+  {t:'No owner, no follow-up',ref:[['onb','Seat & activation'],['pre','Session status'],['cmp','Corrective action'],['sup','Follow up issues'],['pay','Interpreter accepts'],['pay','Fix issues'],['ret','Spot inactivity']],proof:'<b>46</b> corrective actions not tracked to closure; <b>10 of 79</b> interpreters inactive (one team).',copc:['3.13','3.6','3.1'],g:[3,4],now:'Issues live in messages and memory',after:'Every issue has an owner and a date'},
+  {t:'Interpreters not where the calls are',ref:[['wfm','Forecast demand'],['wfm','Build the schedule']],proof:'<b>1 in 4</b> offered calls abandoned, while idle hours were <b>2.2×</b> talking hours.',copc:['3.7'],g:[1,2],now:'Scheduled by headcount',after:'Scheduled by language and hour'},
+  {t:'No written routine or targets',ref:[['qa','Coaching session'],['qa','Performance outliers'],['sup','Start-of-day check'],['rep','Weekly review']],proof:'Only <b>≈1 in 3</b> required coaching sessions happen; playbook written but not approved.',copc:['3.4','3.5','1.3','2.4'],g:[3,5],now:'Each supervisor works their own way',after:'One approved routine; time for coaching'},
+  {t:'Work depends on one person',ref:[['onb','MasterWord enrolment'],['aut','Built on personal tools'],['aut','Run by one person'],['aut','Cost']],proof:'The working automation runs on <b>1</b> personal, personally paid account with no backup.',copc:['2.6','1.4'],g:[2,5],now:'Stops if one person is away',after:'Company account, runbook, backup person'}];
+ const procs=i=>[...new Set(ISS[i].ref.map(r=>r[0]))].map(id=>P.find(p=>p.id===id).t);
+ const tot=ISS.reduce((a,x)=>a+x.ref.length,0);const shades=['#4B154A','#5E2A5D','#79417F','#8F5A94','#A576A9','#B48DB8'];
+ $('#sumbar').innerHTML=ISS.map((x,i)=>`<i style="width:${x.ref.length/tot*100}%;background:${shades[i]}" data-tip="<b>${i+1}. ${esc(x.t)}</b><br>${x.ref.length} of ${tot} pain points">${i+1} · ${x.ref.length}</i>`).join('');
+ $('#iss').innerHTML=ISS.map((x,i)=>`<div class="glass ic"><span class="no">${i+1}</span><div class="hd"><div class="pc"><div><b>${x.ref.length}</b><small>PAIN POINTS</small></div></div><h3>${esc(x.t)}</h3></div>
+  <div class="pf">${x.proof}</div>
+  <div class="rowx"><span>WHERE</span>${procs(i).map(t=>`<em>${esc(t)}</em>`).join('')}</div>
+  <div class="rowx"><span>GOALS</span>${x.g.map(n=>`<em>${n}. ${G5[n-1]}</em>`).join('')}</div>
+  <div class="rowx"><span>COPC</span>${x.copc.map(c=>`<em class="c">${c} ${COPC[c]||''}</em>`).join('')}</div>
+  <div class="fx2"><div><span>TODAY</span>${esc(x.now)}</div><div class="af"><span>AFTER</span>${esc(x.after)}</div></div></div>`).join('');
+ $('#morebtn').addEventListener('click',()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'Show the full detail: 12 processes, charts and COPC ▾':'Hide the detail ▴';if(!m.hidden){document.querySelectorAll('#more .bx i,#more .gbar i,#more .wb i').forEach(i=>i.style.width=i.dataset.w+'%')}});}
 
 if(window.parent!==window&&window.ResizeObserver){new ResizeObserver(()=>{try{parent.fitAi&&parent.fitAi()}catch(e){}}).observe(document.body)}
 </script>
