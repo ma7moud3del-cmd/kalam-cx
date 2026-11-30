@@ -246,7 +246,7 @@ footer a{color:var(--plum)}
 
 
 <section id="issues"><div class="wrap">
- <span class="mono">The issues, gathered</span><h2>34 pain points. 6 real issues.</h2>
+ <span class="mono">The issues, gathered</span><h2><span id="pcount">34</span> pain points. 6 real issues.</h2>
  <p class="lead">Every pain point on the map belongs to one of these six. Fix the six and the pain points go with them.</p>
  <div class="sumbar" id="sumbar"></div>
  <div class="iss" id="iss"></div>
@@ -328,18 +328,19 @@ const P=[
   {s:'First production call',who:'Interpreter',w:[],a:'',ev:'N',d:'Days from offer to first call: not measured.'}],
   q:'How many days does a new interpreter take from offer to first call, and who follows up when someone gets stuck?'},
  {id:'wfm',t:'Demand & scheduling',f:'From expected calls to interpreters on shift',st:[
+  {s:'Sizing & hiring plan',who:'Sizing team',w:[],a:'',ev:'S',d:'The sizing team opens requisitions from client demand, and interpreters are hired against them.'},
   {s:'Forecast demand',who:'WFM',pain:'Demand not planned by language and hour',w:['D'],a:'ai',c:['3.7','COPC expects workload to be forecast and staffed by interval. Today it is not done by language.'],ev:'S'},
-  {s:'Build the schedule',who:'WFM',pain:'Interpreters idle while calls are abandoned',w:['T','D'],a:'ai',ev:'D',d:'1 Oct – 8 Nov: <b>1 in 4</b> offered calls abandoned, while interpreters logged 29,348 h idle vs 13,138 h talking. A signal: needs language × hour data to prove.'},
-  {s:'Watch the day (intraday)',who:'WFM / Supervisors',w:[],a:'',ev:'N'},
-  {s:'Shift changes & time off',who:'Supervisors',w:[],a:'ppl',ev:'N'},
+  {s:'Monthly schedule per interpreter',who:'WFM',pain:'Interpreters idle while calls are abandoned',w:['T','D'],a:'ai',ev:'D',d:'1 Oct – 8 Nov: <b>1 in 4</b> offered calls abandoned, while interpreters logged 29,348 h idle vs 13,138 h talking. A signal: needs language × hour data to prove.'},
+  {s:'Adjust during the month',who:'WFM',pain:'Schedule fixed for the whole month, not adjusted to demand',w:['T','Wt'],a:'ai',ev:'S',d:'Uploaded once a month for each interpreter. Management, 30 Nov 2026.'},
+  {s:'Shift changes',who:'Supervisors',w:[],a:'ppl',ev:'S',d:'Changed only when an interpreter asks: shorter shift, swap, not available.'},
   {s:'Hours logged (Time Doctor)',who:'Interpreter',w:[],a:'rule',ev:'N',d:'Feeds payment. Accuracy not assessed.'}],
-  q:'How is the schedule built today: by total headcount, by language, or by client? Who changes it during the day?'},
+  q:'Is the monthly schedule built by language and hour, or only by total hours per interpreter?'},
  {id:'del',t:'Call delivery (OPI / VRI)',f:'From call arriving to call closed',st:[
-  {s:'Pre-shift tech check',who:'Interpreter',pain:'Camera and technical problems reach clients',w:['D'],a:'rule',c:['3.8','Repeated camera and technical complaints mean the check before calls does not catch them.'],ev:'D',d:'Complaints by cause: camera 40, technical 27 (of 148).'},
+  {s:'Pre-shift tech check',who:'Interpreter',pain:'No tech check before the shift',w:['D'],a:'rule',c:['3.8','There is no check before calls, and camera and technical complaints repeat.'],ev:'D',d:'Complaints by cause: camera 40, technical 27 (of 148). No pre-shift check (management, 30 Nov 2026).'},
   {s:'Call routed to interpreter',who:'System',w:[],a:'',ev:'N'},
   {s:'Interpretation',who:'Interpreter',pain:'Accuracy is the top complaint cause',w:['D'],a:'ppl',ev:'D',d:'Accuracy 46 of 148 complaints.'},
   {s:'Privacy (HIPAA)',who:'Interpreter',pain:'HIPAA complaints recorded',w:['D'],a:'proc',c:['3.8','A privacy rule exists in law; complaints show it is not always followed.'],ev:'D',d:'HIPAA 22 of 148 complaints.'}],
-  q:'Is there a written checklist interpreters run before a shift (camera, headset, internet, quiet room)?'},
+  q:'Who should own the pre-shift check: the interpreter, the supervisor, or an automatic test?'},
  {id:'pre',t:'Pre-scheduled sessions',f:'From client request to delivered session',st:[
   {s:'Client request',who:'Client',w:[],a:'',ev:'N'},
   {s:'Entered in the sheet',who:'Scheduling',pain:'Free-text dates in many formats',w:['D','X'],a:'rule',ev:'D',d:'3,510 rows with mixed date formats.'},
@@ -350,9 +351,9 @@ const P=[
  {id:'qa',t:'Quality monitoring & coaching',f:'From call review to better performance',st:[
   {s:'Review calls',who:'QA',w:[],a:'',ev:'N',d:'Number of calls reviewed per interpreter: not assessed.'},
   {s:'Pick who to coach',who:'Supervisor',w:[],a:'ai',ev:'N'},
-  {s:'Coaching session',who:'Supervisor',pain:'About a third of required sessions happen',w:['T'],a:'ppl',c:['3.4','COPC expects monitoring and coaching at a set frequency. Coverage is about one third.'],ev:'D',d:'One team: 48 of 156 (Oct), 49 of 142 (Sep).'},
+  {s:'Coaching session',who:'Supervisor',pain:'About a third of required sessions happen',w:['T'],a:'ppl',c:['3.4','COPC expects monitoring and coaching at a set frequency. Coverage is about one third.'],ev:'D',d:'One team: 48 of 156 (Oct), 49 of 142 (Sep). Supervisors spend about half their time on admin (management estimate); one supervisor about 60% last month.'},
   {s:'Performance outliers',who:'Supervisor / HR',pain:'No agreed written process yet',w:['X'],a:'proc',c:['3.5','COPC expects a defined way to manage staff performance. The playbook is written (v0.2) but not approved.'],ev:'S'}],
-  q:'How much of a supervisor\'s week goes to admin instead of coaching? A rough split is enough.'},
+  q:'Which admin tasks take most of a supervisor\'s time?'},
  {id:'cmp',t:'Complaints & corrective action',f:'From client complaint to closed fix',st:[
   {s:'Complaint received',who:'Client / Account',w:[],a:'',ev:'N'},
   {s:'Logged in QA log',who:'QA',pain:'Log was 9 days out of date at last check',w:['Wt'],a:'rule',ev:'D'},
@@ -376,22 +377,23 @@ const P=[
  {id:'pay',t:'Interpreter payment cycle',f:'From month close to money received (day 15)',st:[
   {s:'Hours report (day 4–5)',who:'WFM',pain:'Built by hand',w:['X'],a:'rule',ev:'S',d:'About 390 interpreters in the October paid-hours file.'},
   {s:'ACM validates',who:'ACM',pain:'Manual line-by-line check',w:['X'],a:'rule',ev:'S'},
-  {s:'Upload tasks (day 7)',who:'Invoicing',pain:'Missing tasks and wrong amounts found only when interpreters complain',w:['D'],a:'rule',c:['3.12','COPC expects data checked before it is used. There is no completeness check before upload.'],ev:'S'},
+  {s:'Upload tasks (day 7)',who:'Invoicing',pain:'Missing tasks and wrong amounts found only when interpreters complain',w:['D'],a:'rule',c:['3.12','COPC expects data checked before it is used. There is no completeness check before upload.'],ev:'S',d:'Last 3 cycles: about <b>30%</b> of payments had issues (management estimate).'},
   {s:'Interpreter accepts',who:'Interpreter',pain:'Deadline missed; payment slips a month',w:['Wt'],a:'rule',ev:'S'},
   {s:'Transfer (day 12)',who:'Finance',pain:'Small amounts need eCash, found late',w:['Wt','D'],a:'rule',ev:'S'},
-  {s:'Fix issues',who:'ACM / Invoicing',pain:'Back-and-forth by message, no log',w:['H','I','M'],a:'rule',c:['3.6','An interpreter can stay unpaid for months unnoticed, which drives attrition. Issues are not tracked.'],ev:'S'}],
-  q:'In the last 3 cycles, roughly how many payment issues were raised, and how many slipped to the next month?'},
+  {s:'Fix issues',who:'ACM / Invoicing',pain:'Back-and-forth by message, no log',w:['H','I','M'],a:'rule',ev:'S'},
+  {s:'Unpaid interpreter noticed',who:'Nobody owns it',pain:'Some issues are never raised; found 3–4 months later when the interpreter stops logging in or calls it a fraud company',w:['Wt','D'],a:'rule',c:['3.6','An interpreter can stay unpaid for months unnoticed, which drives attrition and hurts trust.'],ev:'S',d:'Management, 30 Nov 2026.'}],
+  q:'Is there a list of interpreters who stopped logging in after a payment problem?'},
  {id:'ret',t:'Inactive interpreters & reactivation',f:'From last call to back on calls or exit',st:[
   {s:'Spot inactivity',who:'Operations',pain:'Inactive interpreters not flagged',w:['T','I'],a:'rule',ev:'D',d:'One team (79 interpreters, 3 Nov): 10 inactive.'},
   {s:'Reach out',who:'Supervisor',w:[],a:'ppl',ev:'N'},
   {s:'Record the reason',who:'Supervisor / HR',w:[],a:'proc',c:['3.6','COPC expects attrition reasons to be analysed. Not assessed whether reasons are recorded.'],ev:'N'}],
   q:'When an interpreter stops taking calls, does anyone call them, and is the reason written down?'},
  {id:'cli',t:'Client requests & communication',f:'From client request to closed answer',st:[
-  {s:'Request arrives',who:'Account',w:[],a:'',ev:'N',d:'Channels: Slack, Teams, Zoom, email (to confirm).'},
-  {s:'Owner and deadline',who:'Account',w:[],a:'rule',c:['2.1','Not assessed: whether client feedback and requests are collected in one place.'],ev:'N'},
+  {s:'Request arrives',who:'Account',pain:'Requests come in on Zoom, Slack, Teams and email, different for each client',w:['M','H'],a:'rule',ev:'S',d:'Management, 30 Nov 2026.'},
+  {s:'Owner and deadline',who:'Account',pain:'No one place to see every open request',w:['I'],a:'rule',c:['2.1','COPC expects client requests and feedback gathered and analysed. With 4 channels there is no single view.'],ev:'S'},
   {s:'Follow-up',who:'Account',w:[],a:'rule',ev:'N'},
   {s:'Client invoicing',who:'Finance',w:[],a:'',c:['3.16','Not assessed.'],ev:'N'}],
-  q:'Where do client requests land today, and how do you know none were forgotten?'},
+  q:'Which clients use which channel? A rough list is enough.'},
  {id:'aut',t:'Automation ownership & continuity',f:'From idea to a safe, owned automation',st:[
   {s:'Idea',who:'Employee',w:[],a:'',ev:'N'},
   {s:'Built on personal tools',who:'Employee',pain:'No review, personal account',w:['T'],a:'proc',c:['1.4','No company review of automations or AI use yet.'],ev:'D'},
@@ -446,7 +448,7 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 {const L=allSt.filter(s=>s.c).sort((a,b)=>parseFloat(a.c[0])-parseFloat(b.c[0])||a.c[0].localeCompare(b.c[0]));
  $('#cl').innerHTML=L.map(s=>`<div class="glass cr"><div class="id">${s.c[0]}<small>${s.ev==='N'?'Not assessed':'Gap seen'}</small></div><h4>${esc(COPC[s.c[0]]||'')}<small>${esc(s.p.t)} · ${esc(s.s)}</small></h4><div class="c"><b>Conflict</b>${esc(s.c[1])}</div><div class="c"><b>Needs</b>${s.a?A[s.a][1]:'Assessment first'}${s.w.length?' · waste: '+s.w.map(k=>W[k][0].toLowerCase()).join(', '):''}</div></div>`).join('');}
 // ---------- one-second view ----------
-const KEY={pay:'Errors found only when interpreters complain; fixes tracked in messages.',pre:'493 pending and 693 cancelled in 3,510 rows; no "missed" status.',sup:'No written routine; numbers pulled by hand from 16 files.',onb:'Pending and failed cases with no owner (one team: 2 pending, 1 failed).',wfm:'1 in 4 calls abandoned while interpreters logged more idle than talk hours.',del:'Accuracy (46), camera (40) and technical (27) lead the complaint causes.',qa:'About a third of required coaching happens.',cmp:'46 corrective actions with no closure tracking.',rep:'16 separate report files; the prototype uses 2 of 8 sources.',ret:'10 of 79 interpreters inactive (one team).',cli:'Not assessed yet.',aut:'Automations on personal accounts, with no backup.'};
+const KEY={pay:'About 30% of payments had issues; some found only months later.',pre:'493 pending and 693 cancelled in 3,510 rows; no "missed" status.',sup:'No written routine; numbers pulled by hand from 16 files.',onb:'Pending and failed cases with no owner (one team: 2 pending, 1 failed).',wfm:'1 in 4 calls abandoned while interpreters logged more idle than talk hours.',del:'Accuracy (46), camera (40) and technical (27) lead the complaint causes.',qa:'About a third of required coaching happens.',cmp:'46 corrective actions with no closure tracking.',rep:'16 separate report files; the prototype uses 2 of 8 sources.',ret:'10 of 79 interpreters inactive (one team).',cli:'Requests on 4 channels, no single view.',aut:'Automations on personal accounts, with no backup.'};
 const SC=P.map((p,i)=>({p,i,pain:p.st.filter(s=>s.pain).length,c:p.st.filter(s=>s.c&&s.ev!=='N').length,cn:p.st.filter(s=>s.c&&s.ev==='N').length,na:p.st.filter(s=>s.ev==='N').length})).map(r=>({...r,score:r.pain+r.c})).sort((a,b)=>b.score-a.score||b.pain-a.pain);
 const jump=id=>{sel(id);document.getElementById('p-'+id).scrollIntoView({behavior:'smooth'})};
 $('#top3').innerHTML=SC.slice(0,3).map((r,k)=>`<div class="glass t3" data-j="${r.p.id}"><span class="rk">${k+1}</span><span class="fx">FIX FIRST</span><h3>${esc(r.p.t)}</h3><div class="nums"><div><b>${r.pain}</b><span>pain points</span></div><div><b>${r.c}</b><span>COPC conflicts</span></div><div><b>${r.p.st.reduce((a,s)=>a+s.w.length,0)}</b><span>waste marks</span></div></div><p>${esc(KEY[r.p.id])}</p></div>`).join('');
@@ -503,10 +505,10 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
 // ---------- benefits if improved / automated ----------
 {const BK={min:['Talking minutes','More calls and sessions delivered'],time:['Manual time back','Hours of copying and checking removed'],err:['Fewer errors','Problems caught before they reach people'],ppl:['People & trust','Staff and interpreters treated fairly, supported'],cli:['Client trust','Clients keep sending calls']};
  const B={
-  wfm:{now:'1 in 4 offered calls abandoned',after:'Interpreters scheduled by language and hour',m:'% abandoned, by language and hour',base:'25% (all clients, 1 Oct – 8 Nov)',k:['min','cli','ppl']},
-  pay:{now:'Errors found when interpreters complain',after:'Checked before upload; every issue owned and dated',m:'Payment issues per cycle; days open',base:'TBM from last 3 cycles',k:['ppl','err','time']},
+  wfm:{now:'1 in 4 calls abandoned; schedule fixed for the month',after:'Interpreters scheduled by language and hour',m:'% abandoned, by language and hour',base:'25% (all clients, 1 Oct – 8 Nov)',k:['min','cli','ppl']},
+  pay:{now:'Errors found when interpreters complain',after:'Checked before upload; every issue owned and dated',m:'Payment issues per cycle; days open',base:'About 30% with issues, last 3 cycles (management estimate)',k:['ppl','err','time']},
   pre:{now:'No "missed" status; dates in free text',after:'Every session has one clear status',m:'% sessions delivered; missed sessions',base:'TBM (missed not recorded)',k:['min','cli','err']},
-  sup:{now:'Numbers pulled by hand; no written day',after:'Day starts with a ready list of what is off',m:'Supervisor hours on admin per week',base:'TBM (ask supervisors)',k:['time','ppl']},
+  sup:{now:'Numbers pulled by hand; no written day',after:'Day starts with a ready list of what is off',m:'Supervisor hours on admin per week',base:'About 50% of time on admin (management estimate)',k:['time','ppl']},
   cmp:{now:'Same causes repeat; 46 actions not tracked',after:'Each cause fixed once; every action closed',m:'Repeat complaints by cause; actions closed on time',base:'148 complaints; 46 open actions',k:['cli','err']},
   del:{now:'Camera, technical and accuracy complaints',after:'Pre-shift check catches tech problems',m:'Camera + technical complaints per month',base:'Camera 40, technical 27 (of 148 complaints)',k:['cli','err','min']},
   onb:{now:'Stuck cases have no owner',after:'Every stage timed, with a follow-up owner',m:'Days from offer to first call',base:'TBM (not measured)',k:['min','ppl']},
@@ -514,7 +516,7 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
   qa:{now:'About 1 in 3 coaching sessions happen',after:'Supervisor time freed for coaching',m:'% required coaching done',base:'31% (Oct, one team)',k:['ppl','err']},
   ret:{now:'Inactive interpreters not flagged',after:'Inactive flagged weekly and called back',m:'Inactive interpreters reactivated per month',base:'10 of 79 inactive (one team)',k:['min','ppl']},
   aut:{now:'Automations on personal accounts',after:'Company-owned, with a backup person',m:'Automations with an owner + backup',base:'0 of 1 (MasterWord)',k:['err']},
-  cli:{now:'Not assessed',after:'Every request has an owner and a deadline',m:'Requests closed on time',base:'Not assessed',k:['cli']}};
+  cli:{now:'Requests on Zoom, Slack, Teams and email',after:'Every request has an owner and a deadline',m:'Requests closed on time',base:'TBM (no single view today)',k:['cli']}};
  const ord=SC.map(r=>r.p.id);const ks=Object.keys(BK);
  const cnt=ks.map(k=>ord.filter(id=>B[id].k.includes(k)).length);const mx=Math.max(...cnt);
  const h=`<section id="benefits"><div class="wrap"><span class="mono">If we fix it</span><h2>What improving or automating each process gives back</h2>
@@ -527,13 +529,14 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  setTimeout(()=>document.querySelectorAll('#benefits .gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
 
 // ---------- 6 issues ----------
+$('#pcount').textContent=allSt.filter(s=>s.pain).length;
 {const G5=['Talking minutes','Cost & efficiency','People & morale','Client satisfaction','Quality & excellence'];
  const ISS=[
   {t:'Too much done by hand',ref:[['onb','Collect applicant files'],['pre','Entered in the sheet'],['pre','Assign interpreter'],['pre','Monthly count'],['sup','Pull numbers'],['sup','End-of-day report'],['rep','Export from systems'],['rep','Combine in files'],['pay','Hours report (day 4–5)'],['pay','ACM validates']],proof:'<b>16</b> separate report files; payment hours and session counts built by hand.',copc:['3.12'],g:[2,5],now:'Copy, paste and check by hand',after:'One data source; checks run by themselves'},
-  {t:'Problems found too late',ref:[['del','Pre-shift tech check'],['del','Interpretation'],['del','Privacy (HIPAA)'],['cmp','Logged in QA log'],['cmp','Classify cause'],['pay','Upload tasks (day 7)'],['pay','Transfer (day 12)']],proof:'<b>148</b> complaints (camera 40, technical 27, HIPAA 22); payment errors found when interpreters complain.',copc:['3.8','3.13'],g:[4,5],now:'Client or interpreter finds the error',after:'Checked before it reaches them'},
-  {t:'No owner, no follow-up',ref:[['onb','Seat & activation'],['pre','Session status'],['cmp','Corrective action'],['sup','Follow up issues'],['pay','Interpreter accepts'],['pay','Fix issues'],['ret','Spot inactivity']],proof:'<b>46</b> corrective actions not tracked to closure; <b>10 of 79</b> interpreters inactive (one team).',copc:['3.13','3.6','3.1'],g:[3,4],now:'Issues live in messages and memory',after:'Every issue has an owner and a date'},
-  {t:'Interpreters not where the calls are',ref:[['wfm','Forecast demand'],['wfm','Build the schedule']],proof:'<b>1 in 4</b> offered calls abandoned, while idle hours were <b>2.2×</b> talking hours.',copc:['3.7'],g:[1,2],now:'Scheduled by headcount',after:'Scheduled by language and hour'},
-  {t:'No written routine or targets',ref:[['qa','Coaching session'],['qa','Performance outliers'],['sup','Start-of-day check'],['rep','Weekly review']],proof:'Only <b>≈1 in 3</b> required coaching sessions happen; playbook written but not approved.',copc:['3.4','3.5','1.3','2.4'],g:[3,5],now:'Each supervisor works their own way',after:'One approved routine; time for coaching'},
+  {t:'Problems found too late',ref:[['del','Pre-shift tech check'],['del','Interpretation'],['del','Privacy (HIPAA)'],['cmp','Logged in QA log'],['cmp','Classify cause'],['pay','Upload tasks (day 7)'],['pay','Transfer (day 12)'],['pay','Unpaid interpreter noticed']],proof:'<b>148</b> complaints (camera 40, technical 27, HIPAA 22); about <b>30%</b> of payments had issues, some found only months later.',copc:['3.8','3.13'],g:[4,5],now:'Client or interpreter finds the error',after:'Checked before it reaches them'},
+  {t:'No owner, no follow-up',ref:[['onb','Seat & activation'],['pre','Session status'],['cmp','Corrective action'],['sup','Follow up issues'],['pay','Interpreter accepts'],['pay','Fix issues'],['ret','Spot inactivity'],['cli','Request arrives'],['cli','Owner and deadline']],proof:'<b>46</b> corrective actions not tracked to closure; client requests spread over <b>4</b> channels.',copc:['3.13','3.6','3.1'],g:[3,4],now:'Issues live in messages and memory',after:'Every issue has an owner and a date'},
+  {t:'Interpreters not where the calls are',ref:[['wfm','Forecast demand'],['wfm','Monthly schedule per interpreter'],['wfm','Adjust during the month']],proof:'<b>1 in 4</b> offered calls abandoned, idle hours <b>2.2×</b> talking; schedule fixed for the whole month.',copc:['3.7'],g:[1,2],now:'One fixed schedule for the month',after:'Scheduled by language and hour, adjusted to demand'},
+  {t:'No written routine or targets',ref:[['qa','Coaching session'],['qa','Performance outliers'],['sup','Start-of-day check'],['rep','Weekly review']],proof:'Supervisors spend <b>about half</b> their time on admin; only <b>≈1 in 3</b> required coaching sessions happen.',copc:['3.4','3.5','1.3','2.4'],g:[3,5],now:'Each supervisor works their own way',after:'One approved routine; time for coaching'},
   {t:'Work depends on one person',ref:[['onb','MasterWord enrolment'],['aut','Built on personal tools'],['aut','Run by one person'],['aut','Cost']],proof:'The working automation runs on <b>1</b> personal, personally paid account with no backup.',copc:['2.6','1.4'],g:[2,5],now:'Stops if one person is away',after:'Company account, runbook, backup person'}];
  const procs=i=>[...new Set(ISS[i].ref.map(r=>r[0]))].map(id=>P.find(p=>p.id===id).t);
  const tot=ISS.reduce((a,x)=>a+x.ref.length,0);const shades=['#4B154A','#5E2A5D','#79417F','#8F5A94','#A576A9','#B48DB8'];
