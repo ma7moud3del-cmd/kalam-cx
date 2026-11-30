@@ -216,6 +216,19 @@ footer a{color:var(--plum)}
 .more-btn:hover{background:var(--plum);color:#fff}
 @media (max-width:1000px){.iss{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.iss{grid-template-columns:1fr}.sumbar i{font-size:0}}
+
+.dm{padding:18px;margin-top:16px;overflow-x:auto}
+.dmt{width:100%;border-collapse:separate;border-spacing:6px;min-width:860px;font-size:12px}
+.dmt th{font-size:11px;color:var(--plum);text-align:left;padding:4px 6px}
+.dmt th span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--plum);color:#fff;font-weight:800;margin-right:6px}
+.dmt th small{display:block;font-weight:500;color:var(--mut);font-size:10.5px;margin-top:2px}
+.dmt td{vertical-align:top;padding:9px 10px;border-radius:10px;background:#F6F1F7;line-height:1.35;color:var(--ink)}
+.dmt td.l{background:#fff;border:1px solid var(--line);font-weight:700;color:var(--plum);width:170px}
+.dmt td.l small{display:block;font-weight:500;color:var(--mut);margin-top:3px}
+.dmt td.dn{background:var(--plum4);border-left:4px solid var(--plum)}
+.dmt td.pt{background:#fff;border-left:4px dashed var(--plum2)}
+.dmt td .sx{display:block;font-size:9.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;color:var(--plum2);margin-bottom:3px}
+.dmt td b{color:var(--plum)}
 .emb body:before,.emb body:after{display:none}.emb body{background:transparent}.emb section:first-child{padding-top:10px}
 </style></head>
 <body>
@@ -236,6 +249,13 @@ footer a{color:var(--plum)}
  <p class="lead">Every pain point on the map belongs to one of these six. Fix the six and the pain points go with them.</p>
  <div class="sumbar" id="sumbar"></div>
  <div class="iss" id="iss"></div>
+</div></section>
+
+<section id="lss"><div class="wrap">
+ <span class="mono">Lean Six Sigma · DMAIC</span><h2>How each issue is proven, fixed and kept fixed</h2>
+ <p class="lead">Lean shows the waste on each step (8 wastes, marked on every process map below). Six Sigma gives each issue the same five stages. A solid border means the stage is done, a dashed border means it is started, and plain means not started.</p>
+ <div class="glass dm"><table class="dmt" id="dmt"></table></div>
+ <p class="note">Analyze lines are <b>likely causes to test</b>, not proven causes. No stage is shown as done before it really is.</p>
 </div></section>
 <div id="more">
 <section id="hot"><div class="wrap">
@@ -332,7 +352,7 @@ const P=[
   q:'How much of a supervisor\'s week goes to admin instead of coaching? A rough split is enough.'},
  {id:'cmp',t:'Complaints & corrective action',f:'From client complaint to closed fix',st:[
   {s:'Complaint received',who:'Client / Account',w:[],a:'',ev:'N'},
-  {s:'Logged in QA log',who:'QA',pain:'Log went 9 days without entries',w:['Wt'],a:'rule',ev:'D'},
+  {s:'Logged in QA log',who:'QA',pain:'Log was 9 days out of date at last check',w:['Wt'],a:'rule',ev:'D'},
   {s:'Classify cause',who:'QA',pain:'Same causes repeat',w:['D'],a:'ai',ev:'D',d:'Top causes: accuracy 46, camera 40, technical 27, professionalism 23, HIPAA 22.'},
   {s:'Corrective action',who:'QA / Supervisor',pain:'Actions opened but closure not tracked',w:['I'],a:'rule',c:['3.13','COPC expects every corrective action to be closed and checked. 46 have no closure tracking.'],ev:'D'},
   {s:'Client told it is fixed',who:'Account',w:[],a:'ppl',ev:'N'}],
@@ -344,7 +364,7 @@ const P=[
   {s:'End-of-day report',who:'ACM',pain:'Written by hand',w:['X'],a:'ai',ev:'S'}],
   q:'Walk me through a supervisor\'s first hour: which files and apps do they open, in what order?'},
  {id:'rep',t:'Reporting & data',f:'From raw data to a management decision',st:[
-  {s:'Export from systems',who:'Reporting',pain:'Several systems, exported by hand',w:['M'],a:'rule',ev:'D',d:'Incorta, Kalam, Zoho, Transparent, Time Doctor.'},
+  {s:'Export from systems',who:'Reporting',pain:'Several systems, exported by hand',w:['M'],a:'rule',ev:'S',d:'Incorta, Kalam, Zoho, Transparent, Time Doctor.'},
   {s:'Combine in files',who:'Reporting',pain:'16 separate report files',w:['X','O'],a:'rule',c:['3.12','COPC expects data to be accurate and reconciled. 16 files with no single source make that hard to prove.'],ev:'D'},
   {s:'Check the numbers',who:'Reporting',w:[],a:'rule',ev:'N',d:'Data checks: not assessed.'},
   {s:'Weekly review',who:'Management',pain:'No agreed targets to review against',w:[],a:'proc',c:['1.3','COPC expects targets for key measures. Targets are not yet approved.'],ev:'S'},
@@ -376,6 +396,7 @@ const P=[
   {s:'Cost',who:'Employee',pain:'Tool paid personally',w:[],a:'proc',ev:'S'}],
   q:'Who in IT or management should approve a new automation before it is used?'}
 ];
+const TC=['1.4','2.2','3.5','3.16'];Object.keys(COPC).forEach(k=>{if(TC.includes(k))COPC[k]+=' (mapping to confirm)'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
 const allSt=P.flatMap(p=>p.st.map(s=>({...s,p})));
@@ -439,12 +460,12 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  const ring=(v,tot,lab)=>{const r=52,C=2*Math.PI*r,f=v/tot;return `<svg viewBox="0 0 140 140" style="max-width:150px;margin:auto"><circle cx="70" cy="70" r="${r}" fill="none" stroke="${p4}" stroke-width="16"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${pl}" stroke-width="16" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 70 70)" data-tip="${v.toLocaleString()} of ${tot.toLocaleString()} ${lab}"/><text x="70" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="${pl}">${Math.round(f*100)}%</text><text x="70" y="88" text-anchor="middle" font-size="10" fill="#5E4E63">${lab}</text></svg>`};
  const hbars=(rows,max,unit,hi,VW=300)=>`<svg viewBox="0 0 ${VW} ${rows.length*34}">${rows.map((r,i)=>{const w=r[1]/max*(VW-160);return `<text x="0" y="${i*34+20}" font-size="12" fill="#1F1422">${r[0]}</text><rect x="100" y="${i*34+7}" width="${Math.max(w,3)}" height="18" rx="4" fill="${hi&&hi(i)?pl:p3}" data-tip="${r[0]}: ${r[1].toLocaleString()} ${unit}"/><text x="${106+w}" y="${i*34+21}" font-size="12" font-weight="700" fill="${pl}">${r[1].toLocaleString()}</text>`}).join('')}</svg>`;
  t.push(`<div class="glass tile"><span class="pr">2 · Demand & scheduling</span><h3>Offered calls abandoned</h3>${ring(27984,110301,'abandoned')}<span class="src">IMS dashboard, all clients, 1 Oct – 8 Nov 2026: 27,984 of 110,301.</span></div>`);
- t.push(`<div class="glass tile"><span class="pr">2 · Demand & scheduling</span><h3>Interpreter hours: idle vs talking</h3>${hbars([['Idle',29348],['Talking',13138]],29348,'hours',i=>i===0)}<div class="big" style="font-size:28px">2.2× <small>more idle than talking</small></div><span class="src">IMS dashboard, 1 Oct – 8 Nov 2026. A signal: needs language × hour data to prove the mismatch.</span></div>`);
+ t.push(`<div class="glass tile"><span class="pr">2 · Demand & scheduling</span><h3>Interpreter hours: idle vs talking</h3>${hbars([['Idle',29348],['Talking',13138]],29348,'hours',i=>i===0)}<div class="big" style="font-size:28px">2.2× <small>more idle than talking (calculated)</small></div><span class="src">IMS dashboard, 1 Oct – 8 Nov 2026. A signal: needs language × hour data to prove the mismatch.</span></div>`);
  t.push(`<div class="glass tile w2"><span class="pr">5 · Quality monitoring & coaching</span><h3>Coaching sessions done vs required</h3><svg viewBox="0 0 520 110">${[['September',49,142],['October',48,156]].map((r,i)=>{const W=360,y=i*52+8;return `<text x="0" y="${y+20}" font-size="13" fill="#1F1422">${r[0]}</text><rect x="90" y="${y+4}" width="${W}" height="24" rx="5" fill="${p4}" data-tip="Required: ${r[2]}"/><rect x="90" y="${y+4}" width="${W*r[1]/r[2]}" height="24" rx="5" fill="${pl}" data-tip="Done: ${r[1]} of ${r[2]}"/><text x="${90+W+10}" y="${y+21}" font-size="14" font-weight="800" fill="${pl}">${r[1]} / ${r[2]}</text>`}).join('')}</svg><div class="big" style="font-size:28px">≈ 1 in 3 <small>required sessions happen</small></div><span class="src">Kalam coaching log, one team, Sep – 9 Nov 2026.</span></div>`);
  t.push(`<div class="glass tile w2"><span class="pr">3 · Call delivery · 6 · Complaints</span><h3>Complaints by cause</h3>${hbars([['Accuracy',46],['Camera',40],['Technical',27],['Professional',23],['HIPAA',22]],46,'complaints',i=>i<2,640)}<span class="src">QA Complaint Log, Dec 2023 – 10 Nov 2026, 148 complaints. One complaint can have more than one cause.</span></div>`);
  t.push(`<div class="glass tile"><span class="pr">1 · Onboarding · 10 · Inactive</span><h3>One team's interpreters</h3><svg viewBox="0 0 220 150">${(()=>{let x=0;const rows=[['In production',66,p3],['Inactive',10,pl],['Pending',2,y],['Failed',1,'#1F1422']];return rows.map(r=>{const w=r[1]/79*220;const e=`<rect x="${x}" y="10" width="${Math.max(w-2,2)}" height="34" rx="3" fill="${r[2]}" data-tip="${r[0]}: ${r[1]}"/>`;x+=w;return e}).join('')+rows.map((r,i)=>`<rect x="0" y="${62+i*21}" width="12" height="12" rx="3" fill="${r[2]}"/><text x="18" y="${72+i*21}" font-size="11.5" fill="#1F1422">${r[0]}</text><text x="215" y="${72+i*21}" text-anchor="end" font-size="12" font-weight="700" fill="${pl}">${r[1]}</text>`).join('')})()}</svg><span class="src">Seats file, one team of 79, 3 Nov 2026.</span></div>`);
  t.push(`<div class="glass tile"><span class="pr">6 · Complaints</span><h3>Corrective actions with no closure tracking</h3><div class="big" style="font-size:64px;margin:auto 0">46</div><span class="src">QA Complaint Log, Dec 2023 – 10 Nov 2026.</span></div>`);
- t.push(`<div class="glass tile w2"><span class="pr">4 · Pre-scheduled sessions</span><h3>Session sheet: 3,510 rows</h3><svg viewBox="0 0 500 112">${(()=>{let x=0;const rows=[['Pending',493,pl],['Cancelled',693,p2],['All other rows',2324,p4]];return rows.map(r=>{const w=r[1]/3510*500;const e=`<rect x="${x}" y="8" width="${w-2}" height="40" rx="4" fill="${r[2]}" data-tip="${r[0]}: ${r[1].toLocaleString()}"/>`;x+=w;return e}).join('')+rows.map((r,i)=>`<rect x="${i*170}" y="66" width="12" height="12" rx="3" fill="${r[2]}"/><text x="${i*170+18}" y="77" font-size="12" fill="#1F1422">${r[0]} <tspan font-weight="700" fill="${pl}">${r[1].toLocaleString()}</tspan></text>`).join('')+`<text x="0" y="104" font-size="11.5" fill="#5E4E63">"Missed" sessions: no status exists, so the number is unknown.</text>`})()}</svg><span class="src">Pre-scheduled sessions sheet. Dates entered as free text in mixed formats.</span></div>`);
+ t.push(`<div class="glass tile w2"><span class="pr">4 · Pre-scheduled sessions</span><h3>Session sheet: 3,510 rows</h3><svg viewBox="0 0 500 112">${(()=>{let x=0;const rows=[['Pending',493,pl],['Cancelled',693,p2],['Completed',2324,p4]];return rows.map(r=>{const w=r[1]/3510*500;const e=`<rect x="${x}" y="8" width="${w-2}" height="40" rx="4" fill="${r[2]}" data-tip="${r[0]}: ${r[1].toLocaleString()}"/>`;x+=w;return e}).join('')+rows.map((r,i)=>`<rect x="${i*170}" y="66" width="12" height="12" rx="3" fill="${r[2]}"/><text x="${i*170+18}" y="77" font-size="12" fill="#1F1422">${r[0]} <tspan font-weight="700" fill="${pl}">${r[1].toLocaleString()}</tspan></text>`).join('')+`<text x="0" y="104" font-size="11.5" fill="#5E4E63">"Missed" sessions: no status exists, so the number is unknown.</text>`})()}</svg><span class="src">Pre-scheduled sessions sheet. Dates entered as free text in mixed formats.</span></div>`);
  t.push(`<div class="glass tile w2"><span class="pr">8 · Reporting & data</span><h3>Report files vs one source</h3><svg viewBox="0 0 500 120">${Array.from({length:16},(_,i)=>`<rect x="${(i%8)*30}" y="${Math.floor(i/8)*30+8}" width="24" height="24" rx="5" fill="${p3}" data-tip="Separate report file ${i+1} of 16"/>`).join('')}<text x="0" y="86" font-size="12" fill="#1F1422"><tspan font-weight="800" fill="${pl}">16</tspan> separate report files today</text><path d="M255 40h30" stroke="${p3}" stroke-width="2"/><path d="M281 35l6 5-6 5" fill="none" stroke="${p3}" stroke-width="2"/>${Array.from({length:8},(_,i)=>`<circle cx="${310+(i%4)*30+12}" cy="${Math.floor(i/4)*30+20}" r="11" fill="${i<2?pl:'#fff'}" stroke="${pl}" stroke-width="2" data-tip="${i<2?'Source connected in the prototype':'Source not connected yet'}"/>`).join('')}<text x="310" y="86" font-size="12" fill="#1F1422">Prototype: <tspan font-weight="800" fill="${pl}">2 of 8</tspan> sources</text><text x="310" y="104" font-size="11" fill="#5E4E63">Not adopted yet</text></svg><span class="src">IMS dashboard prototype, 18 Nov 2026.</span></div>`);
  // payment timeline
  const X=d=>40+d/22*880;const ev=[[0,'Month closes',0],[4.5,'Hours report',0],[6,'ACM check',0],[7,'Tasks uploaded',1,'Missing tasks / wrong amounts found only when interpreters complain'],[9.5,'Interpreter accepts',1,'Deadline missed: payment slips a month'],[12,'Transfer',1,'Small amounts need eCash, found late'],[15,'Money arrives',0],[20,'Issues fixed… or next month',1,'Back-and-forth by message; no log; can stay unpaid for months']];
@@ -469,7 +490,7 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  const tot=G.map((_,i)=>rows.filter(r=>r.g.includes(i+1)).reduce((a,r)=>a+r.pain,0));const mx=Math.max(...tot);
  const h=`<section id="goals"><div class="wrap"><span class="mono">The 5 company goals</span><h2>Fix these issues, reach the goals</h2><p class="lead">Each goal shows how many pain points stand in its way, and which process fixes unlock it (biggest first).</p>
  <div class="gls">${G.map((g,i)=>{const ps=rows.filter(r=>r.g.includes(i+1)).sort((a,b)=>b.pain-a.pain);return `<div class="glass gc ${i===0?'g1':''}"><span class="gn">${i+1}</span><h3>${g[0]}</h3><p class="gs">${g[1]}</p><div class="gbar"><i data-w="${tot[i]/mx*100}"></i></div><div class="gt"><b>${tot[i]}</b> pain points in the way</div><div class="gp">${ps.map(r=>`<div class="gpi ${r.g[0]===i+1?'pri':''}" data-j="${r.p.id}" data-tip="<b>${esc(r.p.t)}</b><br>Fixing it means ${esc(WHY[r.p.id])}.<br>${r.pain} pain points${r.g[0]===i+1?' · main goal':''}"><span>${r.i+1}</span>${esc(r.p.t)}<em>${r.pain}</em></div>`).join('')}</div></div>`}).join('')}</div>
- <p class="note">Bold border = this is the process's main goal. A process can help more than one goal. These are cause-and-effect links, to be measured, not promised figures. Growth is measured in talking minutes.</p></div></section>`;
+ <p class="note">Bold border = this is the process's main goal. A process can help more than one goal. These are cause-and-effect links, to be measured, not promised figures. Growth is measured in talking minutes. The 5 goals and the KALAM Way values (Client Commitment, Integrity, Collaboration, Excellence, Continuous Learning &amp; Adaptability) stay as agreed with management.</p></div></section>`;
  document.getElementById('hot').insertAdjacentHTML('afterend',h);
  $('#goals').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
  setTimeout(()=>document.querySelectorAll('.gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
@@ -484,7 +505,7 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
   pre:{now:'No "missed" status; dates in free text',after:'Every session has one clear status',m:'% sessions delivered; missed sessions',base:'TBM (missed not recorded)',k:['min','cli','err']},
   sup:{now:'Numbers pulled by hand; no written day',after:'Day starts with a ready list of what is off',m:'Supervisor hours on admin per week',base:'TBM (ask supervisors)',k:['time','ppl']},
   cmp:{now:'Same causes repeat; 46 actions not tracked',after:'Each cause fixed once; every action closed',m:'Repeat complaints by cause; actions closed on time',base:'148 complaints; 46 open actions',k:['cli','err']},
-  del:{now:'Camera, technical and accuracy complaints',after:'Pre-shift check catches tech problems',m:'Camera + technical complaints per month',base:'67 of 148 (camera 40, technical 27)',k:['cli','err','min']},
+  del:{now:'Camera, technical and accuracy complaints',after:'Pre-shift check catches tech problems',m:'Camera + technical complaints per month',base:'Camera 40, technical 27 (of 148 complaints)',k:['cli','err','min']},
   onb:{now:'Stuck cases have no owner',after:'Every stage timed, with a follow-up owner',m:'Days from offer to first call',base:'TBM (not measured)',k:['min','ppl']},
   rep:{now:'16 separate report files',after:'One trusted source, refreshed automatically',m:'Report files in use; hours spent building reports',base:'16 files',k:['time','err']},
   qa:{now:'About 1 in 3 coaching sessions happen',after:'Supervisor time freed for coaching',m:'% required coaching done',base:'31% (Oct, one team)',k:['ppl','err']},
@@ -521,6 +542,17 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
   <div class="rowx"><span>COPC</span>${x.copc.map(c=>`<em class="c">${c} ${COPC[c]||''}</em>`).join('')}</div>
   <div class="fx2"><div><span>TODAY</span>${esc(x.now)}</div><div class="af"><span>AFTER</span>${esc(x.after)}</div></div></div>`).join('');
  false&&$('#morebtn').addEventListener('click',()=>{const m=$('#more');m.hidden=!m.hidden;$('#morebtn').textContent=m.hidden?'Show the full detail: 12 processes, charts and COPC ▾':'Hide the detail ▴';if(!m.hidden){document.querySelectorAll('#more .bx i,#more .gbar i,#more .wb i').forEach(i=>i.style.width=i.dataset.w+'%')}});}
+
+// ---------- DMAIC ----------
+{const D=[
+ ['Too much done by hand',['dn','Defined: 10 pain points across 5 processes'],['','Manual hours per process per month: TBM (ask each team for one week)'],['','Likely cause to test: systems not connected, no single data source'],['','One data source; checks and counts run by themselves'],['','Monthly count of manual hours; alert if it rises']],
+ ['Problems found too late',['dn','Defined: errors reach clients and interpreters first'],['pt','Baseline: <b>148</b> complaints by cause (QA log). Payment errors per cycle: TBM'],['','Pareto of causes; test where a check before hand-off is missing'],['','Pre-shift tech check; payment check before upload'],['','Monthly Pareto of complaint causes; payment errors per cycle']],
+ ['No owner, no follow-up',['dn','Defined: issues tracked in messages and memory'],['pt','Baseline: <b>46</b> open corrective actions; <b>10 of 79</b> inactive (one team)'],['','Likely cause to test: no shared tracker with owner and date'],['','One tracker: owner, due date, days open'],['','Weekly review of items open more than 7 days']],
+ ['Interpreters not where the calls are',['dn','Defined: calls abandoned while interpreters idle'],['pt','Baseline: <b>25%</b> abandoned, all clients (1 Oct – 8 Nov). By language × hour: TBM'],['','Compare demand vs scheduled interpreters by language and hour'],['','Schedule by language and hour (AI suggests, WFM decides)'],['','Weekly chart: abandoned by language']],
+ ['No written routine or targets',['dn','Defined: each supervisor works their own way'],['pt','Baseline: coaching <b>31%</b> of required (Oct, one team)'],['','Likely cause to test: supervisor time goes to admin (ask for a rough split)'],['pt','Playbook v0.2 written; waiting for management and HR approval'],['','Weekly coaching coverage review']],
+ ['Work depends on one person',['dn','Defined: working automation on one personal account'],['pt','Baseline: <b>0 of 1</b> automations with a backup person'],['','Likely cause to test: no company route to approve and own automations'],['','Company account, runbook, trained backup'],['','Monthly test run without the original owner']]];
+ const H=[['D','Define','The problem, in one line'],['M','Measure','Starting point'],['A','Analyze','Why it happens'],['I','Improve','The fix'],['C','Control','How it stays fixed']];
+ $('#dmt').innerHTML=`<thead><tr><th>Issue</th>${H.map(h=>`<th><span>${h[0]}</span>${h[1]}<small>${h[2]}</small></th>`).join('')}</tr></thead><tbody>${D.map((r,i)=>`<tr><td class="l">${i+1}. ${esc(r[0])}<small>${r.slice(1).filter(c=>c[0]==='dn').length} of 5 done · ${r.slice(1).filter(c=>c[0]==='pt').length} started</small></td>${r.slice(1).map((c,j)=>`<td class="${c[0]}"><span class="sx">${H[j][1].toUpperCase()}</span>${c[1]}</td>`).join('')}</tr>`).join('')}</tbody>`;}
 
 if(window.parent!==window&&window.ResizeObserver){new ResizeObserver(()=>{try{parent.fitAi&&parent.fitAi()}catch(e){}}).observe(document.body)}
 </script>
