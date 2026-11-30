@@ -102,6 +102,96 @@ footer a{color:var(--plum)}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.cr{grid-template-columns:60px 1fr}.cr .c{grid-column:2}}
 @media (max-width:600px){.wrap{padding:0 16px}section{padding:32px 0}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:30px}.ph .tags{margin-left:0}.flow{flex-direction:column;overflow:visible}.st{max-width:none;flex:none;margin:0 0 16px 0}.st:not(:last-child):after{right:auto;left:28px;top:auto;bottom:-15px;width:2px;height:14px}.st:not(:last-child):before{right:auto;left:24px;top:auto;bottom:-19px;border-left-color:transparent;border-top-color:var(--plum3)}.wb{grid-template-columns:26px 1fr 22px}.wb .lb{grid-column:2/4}.wb .tr{grid-column:2}.donut{grid-template-columns:1fr}.donut svg{margin:auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.gls{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.gc{padding:16px;position:relative;display:flex;flex-direction:column;gap:6px}
+.gc.g1{border:2px solid var(--plum2)}
+.gc .gn{position:absolute;right:12px;top:4px;font-size:48px;font-weight:800;color:rgba(75,21,74,.08)}
+.gc h3{margin:0;font-size:14.5px;color:var(--plum);padding-right:30px}
+.gc .gs{margin:0;font-size:11.5px;color:var(--mut)}
+.gbar{height:10px;border-radius:5px;background:#EEE6F0;overflow:hidden;margin-top:6px}.gbar i{display:block;height:100%;width:0;border-radius:5px;background:var(--plum);transition:width 1s}
+.gt{font-size:12px;color:var(--mut)}.gt b{font-size:22px;color:var(--plum)}
+.gp{display:grid;gap:5px;margin-top:4px}
+.gpi{display:flex;align-items:center;gap:6px;font-size:11.5px;padding:5px 8px;border-radius:9px;background:#fff;border:1px solid var(--line);cursor:pointer}
+.gpi.pri{border:2px solid var(--plum2);font-weight:600}
+.gpi span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--plum4);font-size:9.5px;font-weight:700;color:var(--plum);flex:none}
+.gpi em{margin-left:auto;font-style:normal;font-weight:800;color:var(--plum)}
+@media (max-width:1000px){.gls{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.gls{grid-template-columns:1fr}}
+
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.t3{padding:18px;position:relative;overflow:hidden;cursor:pointer}
+.t3 .rk{position:absolute;right:14px;top:6px;font-size:64px;font-weight:800;color:rgba(75,21,74,.08);line-height:1}
+.t3 .fx{display:inline-block;font-size:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;background:var(--y);color:var(--plum);padding:3px 8px;border-radius:6px;font-weight:700}
+.t3 h3{margin:8px 0 4px;font-size:18px;color:var(--plum)}
+.t3 .nums{display:flex;gap:16px;margin-top:8px}
+.t3 .nums b{font-size:30px;font-weight:800;color:var(--plum);line-height:1;display:block}
+.t3 .nums span{font-size:11px;color:var(--mut)}
+.t3 p{margin:8px 0 0;font-size:12.5px;color:var(--ink);line-height:1.4}
+.rank{padding:20px;margin-top:16px}
+.rk-row{display:grid;grid-template-columns:230px 1fr 40px;gap:12px;align-items:center;margin-bottom:6px;cursor:pointer}
+.rk-row .nm{font-size:13px;font-weight:600;color:var(--plum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-row .nm i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 3px;border-radius:6px;background:var(--plum4);margin-right:8px;font-size:10px}
+.rk-row.hi .nm i{background:var(--y)}
+.rk-row .bx{display:flex;gap:2px;height:22px}
+.rk-row .bx i{display:block;height:100%;transition:width 1s ease;width:0}
+.rk-row .bx i:first-child{border-radius:4px 0 0 4px}.rk-row .bx i:last-child{border-radius:0 4px 4px 0}.rk-row .bx i:only-child{border-radius:4px}
+.rk-row .tot{font-weight:800;color:var(--plum);font-size:15px;text-align:right}
+.rk-row:hover .nm{text-decoration:underline}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:14px}
+.lgd span{display:flex;align-items:center;gap:6px}.lgd i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.hatch{background:repeating-linear-gradient(135deg,#E9E1EC,#E9E1EC 4px,#F7F2F8 4px,#F7F2F8 8px)}
+.strip{padding:20px;margin-top:16px}
+.sr{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.sr:last-child{border-bottom:0}
+.sr .nm{font-size:13px;font-weight:600;color:var(--plum)}
+.dots{display:flex;align-items:center}
+.dt{width:30px;height:30px;border-radius:50%;flex:none;position:relative;cursor:help;display:grid;place-items:center;font-size:10px;font-weight:800}
+.dt+.dt{margin-left:14px}.dt+.dt:before{content:"";position:absolute;right:100%;top:50%;width:14px;height:2px;background:var(--plum3)}
+.dt.c3{background:var(--plum);color:var(--y);box-shadow:0 0 0 3px var(--y)}
+.dt.c2{background:var(--plum);color:#fff}
+.dt.c1{background:var(--plum3)}
+.dt.c0{background:#fff;border:2px solid var(--plum3)}
+.dt.cn{background:repeating-linear-gradient(135deg,#E9E1EC,#E9E1EC 3px,#fff 3px,#fff 6px);border:2px dashed var(--grey)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.tile{padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile.w2{grid-column:span 2}.tile.w4{grid-column:1/-1}
+.tile .pr{font-size:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;color:var(--plum2);text-transform:uppercase}
+.tile h3{margin:0;font-size:15px;color:var(--plum);line-height:1.3}
+.tile .big{font-size:40px;font-weight:800;color:var(--plum);line-height:1}
+.tile .big small{font-size:14px;color:var(--mut);font-weight:500}
+.tile svg{width:100%;height:auto;display:block}
+.tile .src{font-size:10.5px;color:var(--mut);margin-top:auto;line-height:1.35}
+.tile svg text{font-family:Poppins,Arial,sans-serif}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#1F1422;color:#fff;font-size:12px;line-height:1.35;padding:8px 10px;border-radius:10px;max-width:260px;opacity:0;transition:opacity .12s;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+@media (max-width:900px){.top3{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile.w2{grid-column:1/-1}.rk-row{grid-template-columns:150px 1fr 34px}.sr{grid-template-columns:150px 1fr}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}.rk-row{grid-template-columns:1fr 34px}.rk-row .nm{grid-column:1/-1}.sr{grid-template-columns:1fr}.dt{width:24px;height:24px}.dt+.dt{margin-left:9px}.dt+.dt:before{width:9px}}
+
+.bk{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.bkc{padding:14px;display:flex;flex-direction:column;gap:3px}
+.bkc b{font-size:34px;font-weight:800;color:var(--plum);line-height:1}
+.bkc .bt{font-size:13.5px;font-weight:700;color:var(--plum)}.bkc .bs{font-size:11px;color:var(--mut)}
+.bmx{padding:12px;margin-top:14px;overflow-x:auto}
+.bmt{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px;min-width:560px}
+.bmt th{font-size:10px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em;color:var(--plum2);text-transform:uppercase;font-weight:500;padding:4px}
+.bmt th.l,.bmt td.l{text-align:left}
+.bmt td{text-align:center;height:30px;background:#F8F4F9;border-radius:7px}
+.bmt td.l{background:#fff;border:1px solid var(--line);padding:0 10px;font-weight:600;color:var(--plum);white-space:nowrap}
+.bmt tr{cursor:pointer}
+.bd{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--plum3)}
+.bd.b1{width:20px;height:20px;background:var(--plum);box-shadow:0 0 0 3px var(--y)}
+.bfa{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.bf{padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.bf h3{margin:0;font-size:15px;color:var(--plum)}
+.ba{display:grid;grid-template-columns:1fr 26px 1fr;gap:6px;align-items:stretch}
+.bn{font-size:12px;line-height:1.35;padding:8px;border-radius:10px;background:#F4EEF6;color:var(--ink)}
+.bn span{display:block;font-size:9.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;color:var(--plum2);margin-bottom:2px}
+.bn.af{background:var(--plum);color:#fff}.bn.af span{color:var(--y)}
+.arr{width:26px;align-self:center}
+.bm{font-size:11.5px;color:var(--mut);line-height:1.35}.bm span{font-weight:600;color:var(--plum2)}.bm b{color:var(--plum)}
+.bkt{display:flex;gap:5px;flex-wrap:wrap}.bkt em{font-style:normal;font-size:10.5px;padding:3px 7px;border-radius:7px;background:var(--plum4);color:var(--plum)}.bkt em.b1{background:var(--plum);color:#fff}
+@media (max-width:1000px){.bk{grid-template-columns:repeat(3,1fr)}.bfa{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.bk{grid-template-columns:1fr 1fr}.bfa{grid-template-columns:1fr}}
 .emb body:before,.emb body:after{display:none}.emb body{background:transparent}.emb section:first-child{padding-top:10px}
 </style></head>
 <body>
@@ -114,6 +204,25 @@ footer a{color:var(--plum)}
  <p class="lead">Each process in IMS operations is mapped from start to finish. On every step we mark the pain we have evidence for, the type of waste (Lean), the kind of automation it needs, and where today's way of working conflicts with COPC. Steps we have no evidence for are marked <b>not assessed</b>.</p>
  <div class="kpis" id="kpis"></div>
  <div class="legend" id="legend"></div>
+</div></section>
+
+
+<section id="hot"><div class="wrap">
+ <span class="mono">One-second view</span><h2>The 3 processes that hurt most</h2>
+ <div class="top3" id="top3"></div>
+ <div class="glass rank"><div class="lgd"><span><i style="background:#4B154A"></i>Pain points</span><span><i style="background:#FFC629"></i>COPC conflicts seen</span><span><i class="hatch"></i>Steps not assessed (unknown)</span></div><div id="rank"></div></div>
+ <p class="note">Ranked by pain points + COPC conflicts seen on each process's steps. Grey stripes are steps we have not checked yet, so a short bar can still hide problems. Tap a row to open its map.</p>
+</div></section>
+
+<section id="stripsec"><div class="wrap">
+ <span class="mono">Where in the flow</span><h2>Every step as one dot</h2>
+ <div class="lgd" style="margin-top:12px"><span><i style="background:#4B154A;box-shadow:0 0 0 2px #FFC629;border-radius:50%"></i>Pain + COPC conflict</span><span><i style="background:#4B154A;border-radius:50%"></i>Pain point</span><span><i style="background:#B48DB8;border-radius:50%"></i>Waste only</span><span><i style="border:2px solid #B48DB8;border-radius:50%"></i>No issue found</span><span><i class="hatch" style="border-radius:50%"></i>Not assessed</span></div>
+ <div class="glass strip" id="strip"></div>
+</div></section>
+
+<section id="data"><div class="wrap">
+ <span class="mono">What the data says</span><h2>The proof behind the pain</h2>
+ <div class="tiles" id="tiles"></div>
 </div></section>
 
 <section id="heat"><div class="wrap">
@@ -140,10 +249,12 @@ footer a{color:var(--plum)}
 <section id="copc"><div class="wrap">
  <span class="mono">COPC CX Standard R8.0</span><h2>Where today's way of working conflicts with COPC</h2>
  <p class="lead">This is our internal reading of the standard against the evidence, not an official COPC assessment.</p>
+ <div class="glass panel" style="margin-top:18px"><h3>Conflicts by COPC item</h3><p class="s">Yellow = gap seen in evidence · striped = not assessed</p><div id="cbars"></div></div>
  <div class="cl" id="cl"></div>
 </div></section>
 
 </main>
+<div id="tip"></div>
 <footer><div class="wrap">Evidence: <b>D</b> = from data (IMS dashboard 1 Oct – 8 Nov 2026; QA Complaint Log Dec 2023 – 10 Nov 2026; coaching log, one team, Sep – 9 Nov 2026; seats file, one team, 3 Nov 2026; pre-scheduled sessions sheet; October paid-hours file; MasterWord run report 23 Nov 2026). <b>S</b> = described by IMS management (payment cycle 26 Nov 2026; MasterWord manual effort estimate). <b>N</b> = not assessed yet. COPC item names: COPC CX Standard Release 8.0, Contact Centers v1.0. Lean wastes: the 8 standard wastes (defects, overproduction, waiting, unused talent, handoffs, backlog, motion, extra processing). No financial figures on this page. &nbsp;·&nbsp; <a href="./" target="_top">Strategy site</a></div></footer>
 
 <script>
@@ -277,6 +388,87 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
 // copc list
 {const L=allSt.filter(s=>s.c).sort((a,b)=>parseFloat(a.c[0])-parseFloat(b.c[0])||a.c[0].localeCompare(b.c[0]));
  $('#cl').innerHTML=L.map(s=>`<div class="glass cr"><div class="id">${s.c[0]}<small>${s.ev==='N'?'Not assessed':'Gap seen'}</small></div><h4>${esc(COPC[s.c[0]]||'')}<small>${esc(s.p.t)} · ${esc(s.s)}</small></h4><div class="c"><b>Conflict</b>${esc(s.c[1])}</div><div class="c"><b>Needs</b>${s.a?A[s.a][1]:'Assessment first'}${s.w.length?' · waste: '+s.w.map(k=>W[k][0].toLowerCase()).join(', '):''}</div></div>`).join('');}
+// ---------- one-second view ----------
+const KEY={pay:'Errors found only when interpreters complain; fixes tracked in messages.',pre:'493 pending and 693 cancelled in 3,510 rows; no "missed" status.',sup:'No written routine; numbers pulled by hand from 16 files.',onb:'Pending and failed cases with no owner (one team: 2 pending, 1 failed).',wfm:'1 in 4 calls abandoned while interpreters logged more idle than talk hours.',del:'Accuracy (46), camera (40) and technical (27) lead the complaint causes.',qa:'About a third of required coaching happens.',cmp:'46 corrective actions with no closure tracking.',rep:'16 separate report files; the prototype uses 2 of 8 sources.',ret:'10 of 79 interpreters inactive (one team).',cli:'Not assessed yet.',aut:'Automations on personal accounts, with no backup.'};
+const SC=P.map((p,i)=>({p,i,pain:p.st.filter(s=>s.pain).length,c:p.st.filter(s=>s.c&&s.ev!=='N').length,cn:p.st.filter(s=>s.c&&s.ev==='N').length,na:p.st.filter(s=>s.ev==='N').length})).map(r=>({...r,score:r.pain+r.c})).sort((a,b)=>b.score-a.score||b.pain-a.pain);
+const jump=id=>{sel(id);document.getElementById('p-'+id).scrollIntoView({behavior:'smooth'})};
+$('#top3').innerHTML=SC.slice(0,3).map((r,k)=>`<div class="glass t3" data-j="${r.p.id}"><span class="rk">${k+1}</span><span class="fx">FIX FIRST</span><h3>${esc(r.p.t)}</h3><div class="nums"><div><b>${r.pain}</b><span>pain points</span></div><div><b>${r.c}</b><span>COPC conflicts</span></div><div><b>${r.p.st.reduce((a,s)=>a+s.w.length,0)}</b><span>waste marks</span></div></div><p>${esc(KEY[r.p.id])}</p></div>`).join('');
+{const mx=Math.max(...SC.map(r=>r.score+r.na));
+ $('#rank').innerHTML=SC.map((r,k)=>`<div class="rk-row ${k<3?'hi':''}" data-j="${r.p.id}"><span class="nm"><i>${r.i+1}</i>${esc(r.p.t)}</span><div class="bx">${r.pain?`<i style="background:#4B154A" data-w="${r.pain/mx*100}" data-tip="${r.pain} pain points"></i>`:''}${r.c?`<i style="background:#FFC629" data-w="${r.c/mx*100}" data-tip="${r.c} COPC conflicts seen in evidence"></i>`:''}${r.na?`<i class="hatch" data-w="${r.na/mx*100}" data-tip="${r.na} steps not assessed"></i>`:''}</div><span class="tot">${r.score}</span></div>`).join('');
+ setTimeout(()=>document.querySelectorAll('.rk-row .bx i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
+['#top3','#rank'].forEach(q=>$(q).addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)}));
+
+// step strip
+$('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${esc(p.t)}</span><div class="dots">${p.st.map(s=>{const cl=s.ev==='N'&&!isHot(s)?'cn':s.pain&&s.c?'c3':s.pain?'c2':s.w.length?'c1':'c0';return `<span class="dt ${cl}" data-tip="<b>${esc(s.s)}</b><br>${esc(s.pain||(cl==='cn'?'Not assessed':cl==='c0'?'No issue found':'Waste: '+s.w.map(k=>W[k][0]).join(', ')))}${s.c?'<br>COPC '+s.c[0]:''}">${s.c&&s.pain?'C':''}</span>`}).join('')}</div></div>`).join('');
+
+// data tiles
+{const pl='#4B154A',p2='#79417F',p3='#B48DB8',p4='#EFE4F1',y='#FFC629';const t=[];
+ const ring=(v,tot,lab)=>{const r=52,C=2*Math.PI*r,f=v/tot;return `<svg viewBox="0 0 140 140" style="max-width:150px;margin:auto"><circle cx="70" cy="70" r="${r}" fill="none" stroke="${p4}" stroke-width="16"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${pl}" stroke-width="16" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 70 70)" data-tip="${v.toLocaleString()} of ${tot.toLocaleString()} ${lab}"/><text x="70" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="${pl}">${Math.round(f*100)}%</text><text x="70" y="88" text-anchor="middle" font-size="10" fill="#5E4E63">${lab}</text></svg>`};
+ const hbars=(rows,max,unit,hi,VW=300)=>`<svg viewBox="0 0 ${VW} ${rows.length*34}">${rows.map((r,i)=>{const w=r[1]/max*(VW-160);return `<text x="0" y="${i*34+20}" font-size="12" fill="#1F1422">${r[0]}</text><rect x="100" y="${i*34+7}" width="${Math.max(w,3)}" height="18" rx="4" fill="${hi&&hi(i)?pl:p3}" data-tip="${r[0]}: ${r[1].toLocaleString()} ${unit}"/><text x="${106+w}" y="${i*34+21}" font-size="12" font-weight="700" fill="${pl}">${r[1].toLocaleString()}</text>`}).join('')}</svg>`;
+ t.push(`<div class="glass tile"><span class="pr">2 · Demand & scheduling</span><h3>Offered calls abandoned</h3>${ring(27984,110301,'abandoned')}<span class="src">IMS dashboard, all clients, 1 Oct – 8 Nov 2026: 27,984 of 110,301.</span></div>`);
+ t.push(`<div class="glass tile"><span class="pr">2 · Demand & scheduling</span><h3>Interpreter hours: idle vs talking</h3>${hbars([['Idle',29348],['Talking',13138]],29348,'hours',i=>i===0)}<div class="big" style="font-size:28px">2.2× <small>more idle than talking</small></div><span class="src">IMS dashboard, 1 Oct – 8 Nov 2026. A signal: needs language × hour data to prove the mismatch.</span></div>`);
+ t.push(`<div class="glass tile w2"><span class="pr">5 · Quality monitoring & coaching</span><h3>Coaching sessions done vs required</h3><svg viewBox="0 0 520 110">${[['September',49,142],['October',48,156]].map((r,i)=>{const W=360,y=i*52+8;return `<text x="0" y="${y+20}" font-size="13" fill="#1F1422">${r[0]}</text><rect x="90" y="${y+4}" width="${W}" height="24" rx="5" fill="${p4}" data-tip="Required: ${r[2]}"/><rect x="90" y="${y+4}" width="${W*r[1]/r[2]}" height="24" rx="5" fill="${pl}" data-tip="Done: ${r[1]} of ${r[2]}"/><text x="${90+W+10}" y="${y+21}" font-size="14" font-weight="800" fill="${pl}">${r[1]} / ${r[2]}</text>`}).join('')}</svg><div class="big" style="font-size:28px">≈ 1 in 3 <small>required sessions happen</small></div><span class="src">Kalam coaching log, one team, Sep – 9 Nov 2026.</span></div>`);
+ t.push(`<div class="glass tile w2"><span class="pr">3 · Call delivery · 6 · Complaints</span><h3>Complaints by cause</h3>${hbars([['Accuracy',46],['Camera',40],['Technical',27],['Professional',23],['HIPAA',22]],46,'complaints',i=>i<2,640)}<span class="src">QA Complaint Log, Dec 2023 – 10 Nov 2026, 148 complaints. One complaint can have more than one cause.</span></div>`);
+ t.push(`<div class="glass tile"><span class="pr">1 · Onboarding · 10 · Inactive</span><h3>One team's interpreters</h3><svg viewBox="0 0 220 150">${(()=>{let x=0;const rows=[['In production',66,p3],['Inactive',10,pl],['Pending',2,y],['Failed',1,'#1F1422']];return rows.map(r=>{const w=r[1]/79*220;const e=`<rect x="${x}" y="10" width="${Math.max(w-2,2)}" height="34" rx="3" fill="${r[2]}" data-tip="${r[0]}: ${r[1]}"/>`;x+=w;return e}).join('')+rows.map((r,i)=>`<rect x="0" y="${62+i*21}" width="12" height="12" rx="3" fill="${r[2]}"/><text x="18" y="${72+i*21}" font-size="11.5" fill="#1F1422">${r[0]}</text><text x="215" y="${72+i*21}" text-anchor="end" font-size="12" font-weight="700" fill="${pl}">${r[1]}</text>`).join('')})()}</svg><span class="src">Seats file, one team of 79, 3 Nov 2026.</span></div>`);
+ t.push(`<div class="glass tile"><span class="pr">6 · Complaints</span><h3>Corrective actions with no closure tracking</h3><div class="big" style="font-size:64px;margin:auto 0">46</div><span class="src">QA Complaint Log, Dec 2023 – 10 Nov 2026.</span></div>`);
+ t.push(`<div class="glass tile w2"><span class="pr">4 · Pre-scheduled sessions</span><h3>Session sheet: 3,510 rows</h3><svg viewBox="0 0 500 112">${(()=>{let x=0;const rows=[['Pending',493,pl],['Cancelled',693,p2],['All other rows',2324,p4]];return rows.map(r=>{const w=r[1]/3510*500;const e=`<rect x="${x}" y="8" width="${w-2}" height="40" rx="4" fill="${r[2]}" data-tip="${r[0]}: ${r[1].toLocaleString()}"/>`;x+=w;return e}).join('')+rows.map((r,i)=>`<rect x="${i*170}" y="66" width="12" height="12" rx="3" fill="${r[2]}"/><text x="${i*170+18}" y="77" font-size="12" fill="#1F1422">${r[0]} <tspan font-weight="700" fill="${pl}">${r[1].toLocaleString()}</tspan></text>`).join('')+`<text x="0" y="104" font-size="11.5" fill="#5E4E63">"Missed" sessions: no status exists, so the number is unknown.</text>`})()}</svg><span class="src">Pre-scheduled sessions sheet. Dates entered as free text in mixed formats.</span></div>`);
+ t.push(`<div class="glass tile w2"><span class="pr">8 · Reporting & data</span><h3>Report files vs one source</h3><svg viewBox="0 0 500 120">${Array.from({length:16},(_,i)=>`<rect x="${(i%8)*30}" y="${Math.floor(i/8)*30+8}" width="24" height="24" rx="5" fill="${p3}" data-tip="Separate report file ${i+1} of 16"/>`).join('')}<text x="0" y="86" font-size="12" fill="#1F1422"><tspan font-weight="800" fill="${pl}">16</tspan> separate report files today</text><path d="M255 40h30" stroke="${p3}" stroke-width="2"/><path d="M281 35l6 5-6 5" fill="none" stroke="${p3}" stroke-width="2"/>${Array.from({length:8},(_,i)=>`<circle cx="${310+(i%4)*30+12}" cy="${Math.floor(i/4)*30+20}" r="11" fill="${i<2?pl:'#fff'}" stroke="${pl}" stroke-width="2" data-tip="${i<2?'Source connected in the prototype':'Source not connected yet'}"/>`).join('')}<text x="310" y="86" font-size="12" fill="#1F1422">Prototype: <tspan font-weight="800" fill="${pl}">2 of 8</tspan> sources</text><text x="310" y="104" font-size="11" fill="#5E4E63">Not adopted yet</text></svg><span class="src">IMS dashboard prototype, 18 Nov 2026.</span></div>`);
+ // payment timeline
+ const X=d=>40+d/22*880;const ev=[[0,'Month closes',0],[4.5,'Hours report',0],[6,'ACM check',0],[7,'Tasks uploaded',1,'Missing tasks / wrong amounts found only when interpreters complain'],[9.5,'Interpreter accepts',1,'Deadline missed: payment slips a month'],[12,'Transfer',1,'Small amounts need eCash, found late'],[15,'Money arrives',0],[20,'Issues fixed… or next month',1,'Back-and-forth by message; no log; can stay unpaid for months']];
+ t.push(`<div class="glass tile w4"><span class="pr">9 · Interpreter payment cycle</span><h3>Where the payment month breaks (day 0 to day 20+)</h3><div style="overflow-x:auto"><svg viewBox="0 0 960 170" style="min-width:640px"><rect x="${X(15)}" y="66" width="${X(22)-X(15)}" height="14" rx="7" fill="${p4}"/><rect x="40" y="66" width="${X(15)-40}" height="14" rx="7" fill="${p3}"/><text x="${X(18.5)}" y="100" text-anchor="middle" font-size="11" fill="#5E4E63">late zone</text>${[0,5,10,15,20].map(d=>`<text x="${X(d)}" y="160" text-anchor="middle" font-size="11" fill="#5E4E63">day ${d}</text>`).join('')}${ev.map((e,i)=>{const x=X(e[0]),up=i%2===0;return `<line x1="${x}" x2="${x}" y1="${up?40:84}" y2="${up?66:112}" stroke="${e[2]?pl:p3}" stroke-width="2"/><circle cx="${x}" cy="73" r="${e[2]?12:7}" fill="${e[2]?pl:'#fff'}" stroke="${e[2]?y:p2}" stroke-width="${e[2]?3:2}" data-tip="<b>${e[1]}</b>${e[3]?'<br>'+e[3]:''}"/>${e[2]?`<text x="${x}" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="${y}">!</text>`:''}<text x="${x}" y="${up?32:128}" text-anchor="middle" font-size="12" font-weight="${e[2]?700:500}" fill="${e[2]?pl:'#1F1422'}">${e[1]}</text>`}).join('')}</svg></div><span class="src">Payment cycle as described by IMS management (26 Nov 2026). About 390 interpreters in the October paid-hours file. Error counts: TBM from the last 3 cycles.</span></div>`);
+ $('#tiles').innerHTML=t.join('');}
+
+// COPC bars
+{const m={};allSt.filter(s=>s.c).forEach(s=>{const k=s.c[0];m[k]=m[k]||{v:0,n:0};s.ev==='N'?m[k].n++:m[k].v++});const ks=Object.keys(m).sort((a,b)=>(m[b].v+m[b].n)-(m[a].v+m[a].n)||parseFloat(a)-parseFloat(b));const mx=Math.max(...ks.map(k=>m[k].v+m[k].n));
+ $('#cbars').innerHTML=ks.map(k=>`<div class="rk-row" style="cursor:default"><span class="nm"><i>${k}</i>${esc(COPC[k]||'')}</span><div class="bx">${m[k].v?`<i style="background:#FFC629" data-w="${m[k].v/mx*100}" data-tip="${m[k].v} conflict(s) seen in evidence"></i>`:''}${m[k].n?`<i class="hatch" data-w="${m[k].n/mx*100}" data-tip="${m[k].n} not assessed"></i>`:''}</div><span class="tot">${m[k].v+m[k].n}</span></div>`).join('');
+ setTimeout(()=>document.querySelectorAll('#cbars .bx i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
+
+// tooltip
+{const tp=$('#tip');const show=(e,el)=>{tp.innerHTML=el.getAttribute('data-tip');tp.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tp.style.left=x+'px';tp.style.top=(e.clientY+14)+'px'};
+ document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(el)show(e,el);else tp.style.opacity=0});
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-tip]');if(el)show(e,el)});}
+
+// ---------- issues -> 5 goals ----------
+{const G=[['Talking minutes growth','+20% talking minutes, same team'],['Cost & efficiency','Less manual work'],['People & morale','Staff and interpreters stay and grow'],['Client satisfaction','Clients keep sending calls'],['Quality & excellence','Fewer errors, every time']];
+ const GM={onb:[1,3],wfm:[1,2],del:[4,5],pre:[1,4],qa:[5,3],cmp:[4,5],sup:[2,3],rep:[2,5],pay:[3,2],ret:[1,3],cli:[4],aut:[2,5]};
+ const WHY={onb:'more ready interpreters',wfm:'more calls answered',del:'fewer failed calls',pre:'every booked session delivered',qa:'better calls, supported staff',cmp:'same complaint not repeated',sup:'supervisor time back for people',rep:'one trusted number, less copying',pay:'paid right and on time',ret:'inactive interpreters back on calls',cli:'no forgotten requests',aut:'work that does not stop'};
+ const rows=SC.map(r=>({...r,g:GM[r.p.id]}));
+ const tot=G.map((_,i)=>rows.filter(r=>r.g.includes(i+1)).reduce((a,r)=>a+r.pain,0));const mx=Math.max(...tot);
+ const h=`<section id="goals"><div class="wrap"><span class="mono">The 5 company goals</span><h2>Fix these issues, reach the goals</h2><p class="lead">Each goal shows how many pain points stand in its way, and which process fixes unlock it (biggest first).</p>
+ <div class="gls">${G.map((g,i)=>{const ps=rows.filter(r=>r.g.includes(i+1)).sort((a,b)=>b.pain-a.pain);return `<div class="glass gc ${i===0?'g1':''}"><span class="gn">${i+1}</span><h3>${g[0]}</h3><p class="gs">${g[1]}</p><div class="gbar"><i data-w="${tot[i]/mx*100}"></i></div><div class="gt"><b>${tot[i]}</b> pain points in the way</div><div class="gp">${ps.map(r=>`<div class="gpi ${r.g[0]===i+1?'pri':''}" data-j="${r.p.id}" data-tip="<b>${esc(r.p.t)}</b><br>Fixing it means ${esc(WHY[r.p.id])}.<br>${r.pain} pain points${r.g[0]===i+1?' · main goal':''}"><span>${r.i+1}</span>${esc(r.p.t)}<em>${r.pain}</em></div>`).join('')}</div></div>`}).join('')}</div>
+ <p class="note">Bold border = this is the process's main goal. A process can help more than one goal. These are cause-and-effect links, to be measured, not promised figures. Growth is measured in talking minutes.</p></div></section>`;
+ document.getElementById('hot').insertAdjacentHTML('afterend',h);
+ $('#goals').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
+ setTimeout(()=>document.querySelectorAll('.gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
+ // top3 goal tags
+ document.querySelectorAll('#top3 .t3').forEach(c=>{const g=GM[c.dataset.j];c.insertAdjacentHTML('beforeend',`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${g.map(n=>`<span style="font-size:11px;padding:3px 8px;border-radius:7px;background:var(--plum4);color:var(--plum)">Goal ${n}: ${G[n-1][0]}</span>`).join('')}</div>`)});}
+
+// ---------- benefits if improved / automated ----------
+{const BK={min:['Talking minutes','More calls and sessions delivered'],time:['Manual time back','Hours of copying and checking removed'],err:['Fewer errors','Problems caught before they reach people'],ppl:['People & trust','Staff and interpreters treated fairly, supported'],cli:['Client trust','Clients keep sending calls']};
+ const B={
+  wfm:{now:'1 in 4 offered calls abandoned',after:'Interpreters scheduled by language and hour',m:'% abandoned, by language and hour',base:'25% (all clients, 1 Oct – 8 Nov)',k:['min','cli','ppl']},
+  pay:{now:'Errors found when interpreters complain',after:'Checked before upload; every issue owned and dated',m:'Payment issues per cycle; days open',base:'TBM from last 3 cycles',k:['ppl','err','time']},
+  pre:{now:'No "missed" status; dates in free text',after:'Every session has one clear status',m:'% sessions delivered; missed sessions',base:'TBM (missed not recorded)',k:['min','cli','err']},
+  sup:{now:'Numbers pulled by hand; no written day',after:'Day starts with a ready list of what is off',m:'Supervisor hours on admin per week',base:'TBM (ask supervisors)',k:['time','ppl']},
+  cmp:{now:'Same causes repeat; 46 actions not tracked',after:'Each cause fixed once; every action closed',m:'Repeat complaints by cause; actions closed on time',base:'148 complaints; 46 open actions',k:['cli','err']},
+  del:{now:'Camera, technical and accuracy complaints',after:'Pre-shift check catches tech problems',m:'Camera + technical complaints per month',base:'67 of 148 (camera 40, technical 27)',k:['cli','err','min']},
+  onb:{now:'Stuck cases have no owner',after:'Every stage timed, with a follow-up owner',m:'Days from offer to first call',base:'TBM (not measured)',k:['min','ppl']},
+  rep:{now:'16 separate report files',after:'One trusted source, refreshed automatically',m:'Report files in use; hours spent building reports',base:'16 files',k:['time','err']},
+  qa:{now:'About 1 in 3 coaching sessions happen',after:'Supervisor time freed for coaching',m:'% required coaching done',base:'31% (Oct, one team)',k:['ppl','err']},
+  ret:{now:'Inactive interpreters not flagged',after:'Inactive flagged weekly and called back',m:'Inactive interpreters reactivated per month',base:'10 of 79 inactive (one team)',k:['min','ppl']},
+  aut:{now:'Automations on personal accounts',after:'Company-owned, with a backup person',m:'Automations with an owner + backup',base:'0 of 1 (MasterWord)',k:['err']},
+  cli:{now:'Not assessed',after:'Every request has an owner and a deadline',m:'Requests closed on time',base:'Not assessed',k:['cli']}};
+ const ord=SC.map(r=>r.p.id);const ks=Object.keys(BK);
+ const cnt=ks.map(k=>ord.filter(id=>B[id].k.includes(k)).length);const mx=Math.max(...cnt);
+ const h=`<section id="benefits"><div class="wrap"><span class="mono">If we fix it</span><h2>What improving or automating each process gives back</h2>
+ <div class="bk">${ks.map((k,i)=>`<div class="glass bkc"><b>${cnt[i]}</b><span class="bt">${BK[k][0]}</span><span class="bs">${BK[k][1]}</span><div class="gbar"><i data-w="${cnt[i]/mx*100}"></i></div><span class="bs">processes</span></div>`).join('')}</div>
+ <div class="glass bmx"><table class="bmt"><thead><tr><th class="l">Process</th>${ks.map(k=>`<th>${BK[k][0]}</th>`).join('')}</tr></thead><tbody>${ord.map(id=>{const p=P.find(x=>x.id===id);return `<tr data-j="${id}"><td class="l">${esc(p.t)}</td>${ks.map(k=>{const on=B[id].k.indexOf(k);return `<td>${on>-1?`<span class="bd ${on===0?'b1':''}" data-tip="<b>${esc(p.t)}</b><br>${BK[k][0]}${on===0?' (main benefit)':''}"></span>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>
+ <div class="bfa">${ord.map(id=>{const p=P.find(x=>x.id===id),b=B[id];return `<div class="glass bf" data-j="${id}"><h3>${esc(p.t)}</h3><div class="ba"><div class="bn"><span>TODAY</span>${esc(b.now)}</div><svg viewBox="0 0 30 20" class="arr"><path d="M2 10h22M18 4l7 6-7 6" fill="none" stroke="#79417F" stroke-width="2.4"/></svg><div class="bn af"><span>AFTER</span>${esc(b.after)}</div></div><div class="bm"><span>Measured by</span> ${esc(b.m)}</div><div class="bm"><span>Starting point</span> <b>${esc(b.base)}</b> · Target: awaiting approval</div><div class="bkt">${b.k.map((k,i)=>`<em class="${i===0?'b1':''}">${BK[k][0]}</em>`).join('')}</div></div>`}).join('')}</div>
+ <p class="note">Benefits are cause and effect, shown so they can be measured, not promised figures. Time saved, errors prevented and talking minutes are counted separately. No money values: targets are set after management approval.</p></div></section>`;
+ document.getElementById('goals').insertAdjacentHTML('afterend',h);
+ $('#benefits').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
+ setTimeout(()=>document.querySelectorAll('#benefits .gbar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
+
 if(window.parent!==window&&window.ResizeObserver){new ResizeObserver(()=>{try{parent.fitAi&&parent.fitAi()}catch(e){}}).observe(document.body)}
 </script>
 </body></html>
