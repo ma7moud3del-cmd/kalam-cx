@@ -231,6 +231,61 @@ footer a{color:var(--plum)}
 @media (max-width:900px){.lw{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.lw{grid-template-columns:1fr}}
 .emb body:before,.emb body:after{display:none}.emb body{background:transparent}.emb section:first-child{padding-top:10px}
+
+/* plan */
+.pq{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0 12px}
+.pqc{padding:14px}.pqc span{display:block;font-size:12px;color:var(--mut);font-weight:600}.pqc b{display:block;font-size:20px;color:var(--plum);margin-top:4px}
+.hw{display:flex;align-items:stretch;gap:6px;margin-bottom:14px}.hwa{align-self:center;color:var(--plum2);font-weight:800}
+.hwc{flex:1;padding:12px;display:flex;flex-direction:column;gap:2px}.hwc i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:12px}.hwc b{color:var(--plum);font-size:14px}.hwc span{font-size:11.5px;color:var(--mut)}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lane{padding:14px;display:flex;flex-direction:column;gap:8px}.lane h3{margin:0 0 4px;color:var(--plum);font-size:18px}.lane h3 small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.ac{background:#fff;border:1px solid var(--line);border-left:5px solid var(--plum);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.ac:hover,.pqc:hover,.hwc:hover,.cfc:hover{box-shadow:0 0 0 2px var(--y)}
+.ac .ai{font-size:10px;font-weight:800;color:var(--plum2);letter-spacing:.05em;text-transform:uppercase}.ac b{font-size:13.5px;color:var(--ink)}.ac small{font-size:11px;color:var(--mut)}
+@media(max-width:900px){.pq{grid-template-columns:repeat(2,1fr)}.lanes{grid-template-columns:1fr}.hw{flex-direction:column}.hwa{transform:rotate(90deg)}}
+/* conflicts */
+.cfk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 14px}
+.cfc{padding:16px;display:flex;flex-direction:column;gap:3px}
+.cfc b{font-size:36px;font-weight:800;color:var(--plum);line-height:1.05}.cfc .t{font-size:13px;font-weight:700;color:var(--ink)}.cfc .s{font-size:11.5px;color:var(--mut)}
+.cfm{padding:8px}
+.cfh,.cfr{display:grid;grid-template-columns:1.3fr 1.4fr 1fr 1fr;gap:8px;padding:8px}
+.cfh span{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.cfr{border-top:1px solid var(--line)}
+.cfi{display:flex;flex-direction:column;gap:2px;position:relative;padding-left:34px}.cfi .no{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.cfi b{font-size:14px;color:var(--plum)}.cfi small{font-size:11px;color:var(--mut)}
+.cfx{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;padding:6px;border-radius:12px;background:#FBF7FC;border:1px solid var(--line)}
+.cfx:hover,.cfi:hover{box-shadow:0 0 0 2px var(--y)}
+.cfx em{font-style:normal;font-size:11.5px;padding:3px 8px;border-radius:7px;background:var(--plum4);color:var(--plum);font-weight:600}
+.cfx em.nl{background:none;color:var(--mut);font-weight:400}.cfx.none{background:none}
+.cfl{display:none;width:100%;font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.rowx em.k{background:#FFF6DA;color:#5a3d00}
+@media(max-width:760px){.cfk{grid-template-columns:1fr}.cfh{display:none}.cfr{grid-template-columns:1fr}.cfl{display:block}}
+/* drill-down */
+[data-o],[data-j]{cursor:pointer}
+#dov{position:fixed;inset:0;background:rgba(31,20,34,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#dov.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;width:min(520px,100vw);height:100vh;max-height:100vh;overflow:auto;background:#fff;z-index:51;padding:22px 20px 40px;box-shadow:-20px 0 60px -20px rgba(75,21,74,.35);transform:translateX(105%);transition:transform .25s;border-radius:22px 0 0 22px;box-sizing:border-box}
+#dr.on{transform:none}
+#drs{display:block;padding-right:44px}#dr h2{font-size:22px;margin:6px 40px 4px 0}#dr h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+#drx{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--plum4);color:var(--plum);font-size:22px;cursor:pointer}
+#drb{display:block;border:0;background:none;color:var(--plum2);font-weight:700;font-size:13px;cursor:pointer;padding:0 0 6px}
+.dsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.dsg div{background:#FBF7FC;border-radius:12px;padding:10px}.dsg b{display:block;font-size:24px;color:var(--plum);font-weight:800}.dsg span{font-size:11px;color:var(--mut)}
+.dkv{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5}
+.dkv>span{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.dkv p{margin:4px 0 0}
+.dch{font-style:normal;display:inline-block;font-size:12px;padding:3px 9px;margin:0 5px 5px 0;border-radius:8px;background:var(--plum4);color:var(--plum);font-weight:600}
+.dch:hover,.dst:hover{box-shadow:0 0 0 2px var(--y)}
+.dls{display:flex;flex-direction:column;gap:8px}
+.dst{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FBF7FC}
+.dsh b{display:block;font-size:13.5px;color:var(--plum)}.dsh small{font-size:11px;color:var(--mut)}
+.dp{margin:6px 0;font-size:13px;color:var(--ink)}.dp.big{font-size:15px;line-height:1.5;margin:10px 0}
+.dtg{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dis{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--plum);color:#fff}
+.dev{font-size:10.5px;padding:3px 7px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--mut)}.dev.D{border-color:var(--plum2);color:var(--plum)}.dev.N{border-style:dashed}
+.dmu{color:var(--mut);font-size:12px}
+.dbt{margin-top:16px;width:100%;padding:12px;border-radius:12px;border:0;background:var(--plum);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.dtile{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.dtile svg{max-width:100%}
+@media(max-width:760px){#dr{border-radius:0;width:100vw}.dkv{grid-template-columns:1fr;gap:4px}}
 </style></head>
 <body>
 <script>if(/embed=1/.test(location.search))document.documentElement.classList.add("emb")</script>
@@ -252,10 +307,18 @@ footer a{color:var(--plum)}
  <div class="iss" id="iss"></div>
 </div></section>
 
+<section id="conf"><div class="wrap">
+ <span class="mono">COPC · KALAM Way · Great Place to Work</span><h2>Where the 6 issues conflict with our 3 frameworks</h2>
+ <p class="lead">Each issue checked against COPC CX Standard R8.0, the KALAM Way values and the Great Place to Work trust dimensions. Tap any cell to see the pain points behind it.</p>
+ <div class="cfk" id="cfk"></div>
+ <div class="glass cfm" id="cfm"></div>
+ <p class="note">COPC links come from the steps on the map. KALAM Way and Great Place to Work links are our reading, to confirm with management. The Great Place to Work Trust Index has not been measured yet, so this shows where each issue is likely to be felt, not a survey result.</p>
+</div></section>
+
 
 <section id="lean"><div class="wrap">
  <span class="mono">Lean</span><h2>The 8 wastes in IMS operations</h2>
- <p class="lead">Lean asks one question of every step: does it add value for the client or the interpreter, or is it waste? Here is what we found on the 55 steps.</p>
+ <p class="lead">Lean asks one question of every step: does it add value for the client or the interpreter, or is it waste? Here is what we found on the <span id="nsteps">55</span> steps.</p>
  <div class="lw" id="lw"></div>
  <div class="glass va"><div class="lgd"><span><i style="background:#4B154A"></i>Steps with waste</span><span><i style="background:#E3D2E7"></i>Clean steps</span><span><i class="hatch"></i>Not assessed</span></div><div id="va"></div></div>
  <p class="note">A step can show more than one waste. "Clean" means no waste was found in the evidence we have, not that the step is proven perfect.</p>
@@ -322,18 +385,17 @@ const P=[
  {id:'onb',t:'Recruitment & onboarding',f:'From candidate to first production call',st:[
   {s:'Collect applicant files',who:'Recruitment',pain:'Files gathered and checked by hand',w:['M','X'],a:'rule',ev:'S',d:'Before automation: 1 person 3–4 days per batch (management estimate).'},
   {s:'MasterWord enrolment',who:'Recruitment',pain:'Now automated (28 of 28 submitted), but runs on one personal account',w:['T'],a:'proc',c:['2.6','A working automation depends on one person and one personal account, with no backup.'],ev:'D',d:'MasterWord run report, 23 Nov 2026.'},
-  {s:'Training',who:'Training',w:[],a:'',ev:'N',d:'E-learning being built (30 videos, 54 questions). Completion not tracked yet.'},
-  {s:'Readiness check',who:'Training / Ops',w:[],a:'',c:['3.3','COPC expects skills to be verified before production. We have no evidence of a formal check.'],ev:'N'},
+  {s:'Training',who:'Onboarding / Supervisor',w:[],a:'',ev:'S',d:'Onboarding team assigns the interpreter in Zoho (supervisor, documents). The supervisor runs an onboarding session to check credentials and brief on the operation. E-learning is being built (30 videos, 54 questions). Management, 30 Nov 2026.'},
+  {s:'Readiness check',who:'Training / Ops',pain:'No test or check before the first live call',w:['D'],a:'proc',c:['3.3','COPC expects skills to be verified before production. Today only credentials are checked.'],ev:'S',d:'Management, 30 Nov 2026.'},
   {s:'Seat & activation',who:'Operations',pain:'Pending and failed cases have no follow-up owner',w:['Wt','I'],a:'rule',c:['3.1','Time from offer to first call is not measured, so delays are invisible.'],ev:'D',d:'One team, 3 Nov: 2 pending, 1 failed.'},
   {s:'First production call',who:'Interpreter',w:[],a:'',ev:'N',d:'Days from offer to first call: not measured.'}],
-  q:'How many days does a new interpreter take from offer to first call, and who follows up when someone gets stuck?'},
+  q:'Could a short test call with a supervisor or QA be added before the first live call?'},
  {id:'wfm',t:'Demand & scheduling',f:'From expected calls to interpreters on shift',st:[
   {s:'Sizing & hiring plan',who:'Sizing team',w:[],a:'',ev:'S',d:'The sizing team opens requisitions from client demand, and interpreters are hired against them.'},
   {s:'Forecast demand',who:'WFM',pain:'Demand not planned by language and hour',w:['D'],a:'ai',c:['3.7','COPC expects workload to be forecast and staffed by interval. Today it is not done by language.'],ev:'S'},
   {s:'Monthly schedule per interpreter',who:'WFM',pain:'Interpreters idle while calls are abandoned',w:['T','D'],a:'ai',ev:'D',d:'1 Oct – 8 Nov: <b>1 in 4</b> offered calls abandoned, while interpreters logged 29,348 h idle vs 13,138 h talking. A signal: needs language × hour data to prove.'},
   {s:'Adjust during the month',who:'WFM',pain:'Schedule fixed for the whole month, not adjusted to demand',w:['T','Wt'],a:'ai',ev:'S',d:'Uploaded once a month for each interpreter. Management, 30 Nov 2026.'},
-  {s:'Shift changes',who:'Supervisors',w:[],a:'ppl',ev:'S',d:'Changed only when an interpreter asks: shorter shift, swap, not available.'},
-  {s:'Hours logged (Time Doctor)',who:'Interpreter',w:[],a:'rule',ev:'N',d:'Feeds payment. Accuracy not assessed.'}],
+  {s:'Shift changes',who:'Supervisors',w:[],a:'ppl',ev:'S',d:'Changed only when an interpreter asks: shorter shift, swap, not available.'}],
   q:'Is the monthly schedule built by language and hour, or only by total hours per interpreter?'},
  {id:'del',t:'Call delivery (OPI / VRI)',f:'From call arriving to call closed',st:[
   {s:'Pre-shift tech check',who:'Interpreter',pain:'No tech check before the shift',w:['D'],a:'rule',c:['3.8','There is no check before calls, and camera and technical complaints repeat.'],ev:'D',d:'Complaints by cause: camera 40, technical 27 (of 148). No pre-shift check (management, 30 Nov 2026).'},
@@ -349,13 +411,13 @@ const P=[
   {s:'Monthly count',who:'Reporting',pain:'Counted by hand',w:['X','M'],a:'rule',ev:'S'}],
   q:'When a session is missed, what is it recorded as today, and who tells the client?'},
  {id:'qa',t:'Quality monitoring & coaching',f:'From call review to better performance',st:[
-  {s:'Review calls',who:'QA',w:[],a:'',ev:'N',d:'Number of calls reviewed per interpreter: not assessed.'},
-  {s:'Pick who to coach',who:'Supervisor',w:[],a:'ai',ev:'N'},
+  {s:'Review calls',who:'QA',pain:'QA mainly reviews calls after a complaint, plus a few random calls; many calls are not recorded',w:['D'],a:'ai',c:['3.8','COPC expects quality to be monitored on a regular sample. Today it is mostly complaint-driven.'],ev:'S',d:'Calls are not recorded for all interpreters or clients (HIPAA; some clients do not accept recording). Management, 30 Nov 2026.'},
+  {s:'Pick who to coach',who:'Supervisor',pain:'Coaching mostly happens after a complaint',w:['Wt'],a:'ai',ev:'S',d:'Complaints come from the complaint tracker in the IMS performance dashboard. Management, 30 Nov 2026.'},
   {s:'Coaching session',who:'Supervisor',pain:'About a third of required sessions happen',w:['T'],a:'ppl',c:['3.4','COPC expects monitoring and coaching at a set frequency. Coverage is about one third.'],ev:'D',d:'One team: 48 of 156 (Oct), 49 of 142 (Sep). Supervisors spend about half their time on admin (management estimate); one supervisor about 60% last month.'},
   {s:'Performance outliers',who:'Supervisor / HR',pain:'No agreed written process yet',w:['X'],a:'proc',c:['3.5','COPC expects a defined way to manage staff performance. The playbook is written (v0.2) but not approved.'],ev:'S'}],
-  q:'Which admin tasks take most of a supervisor\'s time?'},
+  q:'Which admin tasks take most of a supervisor\'s time, and how many random calls does QA review a month?'},
  {id:'cmp',t:'Complaints & corrective action',f:'From client complaint to closed fix',st:[
-  {s:'Complaint received',who:'Client / Account',w:[],a:'',ev:'N'},
+  {s:'Complaint received',who:'Client / Account',w:[],a:'',ev:'S',d:'Tracked in the complaint tracker of the IMS performance dashboard.'},
   {s:'Logged in QA log',who:'QA',pain:'Log was 9 days out of date at last check',w:['Wt'],a:'rule',ev:'D'},
   {s:'Classify cause',who:'QA',pain:'Same causes repeat',w:['D'],a:'ai',ev:'D',d:'Top causes: accuracy 46, camera 40, technical 27, professionalism 23, HIPAA 22.'},
   {s:'Corrective action',who:'QA / Supervisor',pain:'Actions opened but closure not tracked',w:['I'],a:'rule',c:['3.13','COPC expects every corrective action to be closed and checked. 46 have no closure tracking.'],ev:'D'},
@@ -368,11 +430,11 @@ const P=[
   {s:'End-of-day report',who:'ACM',pain:'Written by hand',w:['X'],a:'ai',ev:'S'}],
   q:'Walk me through a supervisor\'s first hour: which files and apps do they open, in what order?'},
  {id:'rep',t:'Reporting & data',f:'From raw data to a management decision',st:[
-  {s:'Export from systems',who:'Reporting',pain:'Several systems, exported by hand',w:['M'],a:'rule',ev:'S',d:'Incorta, Kalam, Zoho, Transparent, Time Doctor.'},
+  {s:'Export from systems',who:'Reporting',pain:'Several systems, exported by hand',w:['M'],a:'rule',ev:'S',d:'Incorta, Kalam, Zoho, Transparent.'},
   {s:'Combine in files',who:'Reporting',pain:'16 separate report files',w:['X','O'],a:'rule',c:['3.12','COPC expects data to be accurate and reconciled. 16 files with no single source make that hard to prove.'],ev:'D'},
-  {s:'Check the numbers',who:'Reporting',w:[],a:'rule',ev:'N',d:'Data checks: not assessed.'},
+  {s:'Check the numbers',who:'Reporting',pain:'Client reports are used as final, not checked; missing updates (VTO, log-out emails) must be chased with WFM',w:['D'],a:'rule',ev:'S',d:'The performance report combines all data, including sessions, and is sent twice. Management, 30 Nov 2026.'},
   {s:'Weekly review',who:'Management',pain:'No agreed targets to review against',w:[],a:'proc',c:['1.3','COPC expects targets for key measures. Targets are not yet approved.'],ev:'S'},
-  {s:'Client reports',who:'Account',w:[],a:'rule',c:['3.17','Not assessed: what clients receive and how often.'],ev:'N'}],
+  {s:'Client reports',who:'Account',pain:'Different timing for each client: daily, every 2–3 days, twice a week or month end',w:['X'],a:'rule',c:['3.17','COPC expects accurate, timely client reports. Reports are not validated and timing varies by client.'],ev:'S',d:'Management, 30 Nov 2026.'}],
   q:'Which report does management actually read each week, and which of the 16 files could stop?'},
  {id:'pay',t:'Interpreter payment cycle',f:'From month close to money received (day 15)',st:[
   {s:'Hours report (day 4–5)',who:'WFM',pain:'Built by hand',w:['X'],a:'rule',ev:'S',d:'About 390 interpreters in the October paid-hours file.'},
@@ -385,21 +447,21 @@ const P=[
   q:'Is there a list of interpreters who stopped logging in after a payment problem?'},
  {id:'ret',t:'Inactive interpreters & reactivation',f:'From last call to back on calls or exit',st:[
   {s:'Spot inactivity',who:'Operations',pain:'Inactive interpreters not flagged',w:['T','I'],a:'rule',ev:'D',d:'One team (79 interpreters, 3 Nov): 10 inactive.'},
-  {s:'Reach out',who:'Supervisor',w:[],a:'ppl',ev:'N'},
+  {s:'Reach out',who:'Supervisor',pain:'Permanent interpreters drop unnoticed; supervisors focus on hourly-paid ones until the ACM sends an inactive list',w:['Wt','I'],a:'rule',ev:'S',d:'Management, 30 Nov 2026.'},
   {s:'Record the reason',who:'Supervisor / HR',w:[],a:'proc',c:['3.6','COPC expects attrition reasons to be analysed. Not assessed whether reasons are recorded.'],ev:'N'}],
-  q:'When an interpreter stops taking calls, does anyone call them, and is the reason written down?'},
+  q:'When a permanent interpreter goes inactive, is the reason written down anywhere?'},
  {id:'cli',t:'Client requests & communication',f:'From client request to closed answer',st:[
   {s:'Request arrives',who:'Account',pain:'Requests come in on Zoom, Slack, Teams and email, different for each client',w:['M','H'],a:'rule',ev:'S',d:'Management, 30 Nov 2026.'},
   {s:'Owner and deadline',who:'Account',pain:'No one place to see every open request',w:['I'],a:'rule',c:['2.1','COPC expects client requests and feedback gathered and analysed. With 4 channels there is no single view.'],ev:'S'},
   {s:'Follow-up',who:'Account',w:[],a:'rule',ev:'N'},
-  {s:'Client invoicing',who:'Finance',w:[],a:'',c:['3.16','Not assessed.'],ev:'N'}],
+  {s:'Client invoicing',who:'Invoicing / Top management',w:[],a:'',c:['3.16','Not assessed: handled outside Operations.'],ev:'N',d:'Invoicing team and top management; Operations is not involved.'}],
   q:'Which clients use which channel? A rough list is enough.'},
  {id:'aut',t:'Automation ownership & continuity',f:'From idea to a safe, owned automation',st:[
-  {s:'Idea',who:'Employee',w:[],a:'',ev:'N'},
-  {s:'Built on personal tools',who:'Employee',pain:'No review, personal account',w:['T'],a:'proc',c:['1.4','No company review of automations or AI use yet.'],ev:'D'},
+  {s:'Idea',who:'Employee',w:[],a:'',ev:'S',d:'Management reviews the plan and approves it.'},
+  {s:'Built on personal tools',who:'Employee',pain:'No review, personal account',w:['T'],a:'proc',c:['1.4','Management approves the plan, but there is no written review of AI use, data and backup.'],ev:'D'},
   {s:'Run by one person',who:'Employee',pain:'No backup person',w:['T'],a:'proc',c:['2.6','No continuity plan if the owner is away.'],ev:'D'},
   {s:'Cost',who:'Employee',pain:'Tool paid personally',w:[],a:'proc',ev:'S'}],
-  q:'Who in IT or management should approve a new automation before it is used?'}
+  q:'Should the approval also cover where the data goes and who is the backup person?'}
 ];
 const TC=['1.4','2.2','3.5','3.16'];Object.keys(COPC).forEach(k=>{if(TC.includes(k))COPC[k]+=' (mapping to confirm)'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -434,7 +496,7 @@ $('#legend').innerHTML=`<span><i class="mk pain">!</i>Pain point</span><span><i 
 
 // process maps
 function card(p,i){return `<article class="glass proc" id="p-${p.id}"><div class="ph"><div class="n">${i+1}</div><div><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p></div><div class="tags">${p.st.filter(s=>s.pain).length?`<span>${p.st.filter(s=>s.pain).length} pain points</span>`:''}${p.st.filter(s=>s.c).length?`<span style="background:#FFE9A6">${p.st.filter(s=>s.c).length} COPC</span>`:''}${p.st.filter(s=>s.ev==='N').length?`<span class="ev">${p.st.filter(s=>s.ev==='N').length} not assessed</span>`:''}</div></div>
- <div class="flow">${p.st.map(s=>`<div class="st ${isHot(s)?'hot':''} ${s.ev==='N'&&!isHot(s)?'nas':''}"><h4><small>${esc(s.who)}</small>${esc(s.s)}</h4>
+ <div class="flow">${p.st.map(s=>`<div class="st ${isHot(s)?'hot':''} ${s.ev==='N'&&!isHot(s)?'nas':''}" data-o="s:${p.id}|${esc(s.s)}"><h4><small>${esc(s.who)}</small>${esc(s.s)}</h4>
   <div class="mks">${s.pain?'<span class="mk pain">!</span>':''}${s.w.map(k=>`<span class="mk w" title="${W[k][0]}">${k}</span>`).join('')}${isHot(s)?mkA(s.a):''}${s.c?`<span class="mk c">C ${s.c[0]}</span>`:''}${s.ev==='N'?'<span class="mk na">?</span>':''}</div>
   ${s.pain?`<p><b>${esc(s.pain)}</b></p>`:''}${s.d?`<p>${s.d}</p>`:''}${s.w.length?`<p>Waste: ${s.w.map(k=>W[k][0].toLowerCase()).join(', ')}</p>`:''}
   ${s.c?`<div class="cc"><b>COPC ${s.c[0]} ${COPC[s.c[0]]||''}:</b> ${esc(s.c[1])}</div>`:''}
@@ -489,8 +551,8 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
 
 // ---------- issues -> 5 goals ----------
 {const G=[['Talking minutes growth','+20% talking minutes, same team'],['Cost & efficiency','Less manual work'],['People & morale','Staff and interpreters stay and grow'],['Client satisfaction','Clients keep sending calls'],['Quality & excellence','Fewer errors, every time']];
- const GM={onb:[1,3],wfm:[1,2],del:[4,5],pre:[1,4],qa:[5,3],cmp:[4,5],sup:[2,3],rep:[2,5],pay:[3,2],ret:[1,3],cli:[4],aut:[2,5]};
- const WHY={onb:'more ready interpreters',wfm:'more calls answered',del:'fewer failed calls',pre:'every booked session delivered',qa:'better calls, supported staff',cmp:'same complaint not repeated',sup:'supervisor time back for people',rep:'one trusted number, less copying',pay:'paid right and on time',ret:'inactive interpreters back on calls',cli:'no forgotten requests',aut:'work that does not stop'};
+ const GM=window.GM={onb:[1,3],wfm:[1,2],del:[4,5],pre:[1,4],qa:[5,3],cmp:[4,5],sup:[2,3],rep:[2,5],pay:[3,2],ret:[1,3],cli:[4],aut:[2,5]};
+ const WHY=window.WHY={onb:'more ready interpreters',wfm:'more calls answered',del:'fewer failed calls',pre:'every booked session delivered',qa:'better calls, supported staff',cmp:'same complaint not repeated',sup:'supervisor time back for people',rep:'one trusted number, less copying',pay:'paid right and on time',ret:'inactive interpreters back on calls',cli:'no forgotten requests',aut:'work that does not stop'};
  const rows=SC.map(r=>({...r,g:GM[r.p.id]}));
  const tot=G.map((_,i)=>rows.filter(r=>r.g.includes(i+1)).reduce((a,r)=>a+r.pain,0));const mx=Math.max(...tot);
  const h=`<section id="goals"><div class="wrap"><span class="mono">The 5 company goals</span><h2>Fix these issues, reach the goals</h2><p class="lead">Each goal shows how many pain points stand in its way, and which process fixes unlock it (biggest first).</p>
@@ -503,8 +565,8 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
  document.querySelectorAll('#top3 .t3').forEach(c=>{const g=GM[c.dataset.j];c.insertAdjacentHTML('beforeend',`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${g.map(n=>`<span style="font-size:11px;padding:3px 8px;border-radius:7px;background:var(--plum4);color:var(--plum)">Goal ${n}: ${G[n-1][0]}</span>`).join('')}</div>`)});}
 
 // ---------- benefits if improved / automated ----------
-{const BK={min:['Talking minutes','More calls and sessions delivered'],time:['Manual time back','Hours of copying and checking removed'],err:['Fewer errors','Problems caught before they reach people'],ppl:['People & trust','Staff and interpreters treated fairly, supported'],cli:['Client trust','Clients keep sending calls']};
- const B={
+{const BK=window.BK={min:['Talking minutes','More calls and sessions delivered'],time:['Manual time back','Hours of copying and checking removed'],err:['Fewer errors','Problems caught before they reach people'],ppl:['People & trust','Staff and interpreters treated fairly, supported'],cli:['Client trust','Clients keep sending calls']};
+ const B=window.BEN={
   wfm:{now:'1 in 4 calls abandoned; schedule fixed for the month',after:'Interpreters scheduled by language and hour',m:'% abandoned, by language and hour',base:'25% (all clients, 1 Oct – 8 Nov)',k:['min','cli','ppl']},
   pay:{now:'Errors found when interpreters complain',after:'Checked before upload; every issue owned and dated',m:'Payment issues per cycle; days open',base:'About 30% with issues, last 3 cycles (management estimate)',k:['ppl','err','time']},
   pre:{now:'No "missed" status; dates in free text',after:'Every session has one clear status',m:'% sessions delivered; missed sessions',base:'TBM (missed not recorded)',k:['min','cli','err']},
@@ -532,12 +594,13 @@ $('#strip').innerHTML=P.map((p,i)=>`<div class="sr"><span class="nm">${i+1}. ${e
 $('#pcount').textContent=allSt.filter(s=>s.pain).length;
 {const G5=['Talking minutes','Cost & efficiency','People & morale','Client satisfaction','Quality & excellence'];
  const ISS=[
-  {t:'Too much done by hand',ref:[['onb','Collect applicant files'],['pre','Entered in the sheet'],['pre','Assign interpreter'],['pre','Monthly count'],['sup','Pull numbers'],['sup','End-of-day report'],['rep','Export from systems'],['rep','Combine in files'],['pay','Hours report (day 4–5)'],['pay','ACM validates']],proof:'<b>16</b> separate report files; payment hours and session counts built by hand.',copc:['3.12'],g:[2,5],now:'Copy, paste and check by hand',after:'One data source; checks run by themselves'},
-  {t:'Problems found too late',ref:[['del','Pre-shift tech check'],['del','Interpretation'],['del','Privacy (HIPAA)'],['cmp','Logged in QA log'],['cmp','Classify cause'],['pay','Upload tasks (day 7)'],['pay','Transfer (day 12)'],['pay','Unpaid interpreter noticed']],proof:'<b>148</b> complaints (camera 40, technical 27, HIPAA 22); about <b>30%</b> of payments had issues, some found only months later.',copc:['3.8','3.13'],g:[4,5],now:'Client or interpreter finds the error',after:'Checked before it reaches them'},
-  {t:'No owner, no follow-up',ref:[['onb','Seat & activation'],['pre','Session status'],['cmp','Corrective action'],['sup','Follow up issues'],['pay','Interpreter accepts'],['pay','Fix issues'],['ret','Spot inactivity'],['cli','Request arrives'],['cli','Owner and deadline']],proof:'<b>46</b> corrective actions not tracked to closure; client requests spread over <b>4</b> channels.',copc:['3.13','3.6','3.1'],g:[3,4],now:'Issues live in messages and memory',after:'Every issue has an owner and a date'},
+  {t:'Too much done by hand',ref:[['onb','Collect applicant files'],['pre','Entered in the sheet'],['pre','Assign interpreter'],['pre','Monthly count'],['sup','Pull numbers'],['sup','End-of-day report'],['rep','Export from systems'],['rep','Combine in files'],['rep','Client reports'],['pay','Hours report (day 4–5)'],['pay','ACM validates']],proof:'<b>16</b> separate report files; payment hours and session counts built by hand.',copc:['3.12','3.17'],g:[2,5],now:'Copy, paste and check by hand',after:'One data source; checks run by themselves'},
+  {t:'Problems found too late',ref:[['del','Pre-shift tech check'],['del','Interpretation'],['del','Privacy (HIPAA)'],['cmp','Logged in QA log'],['cmp','Classify cause'],['pay','Upload tasks (day 7)'],['pay','Transfer (day 12)'],['pay','Unpaid interpreter noticed'],['onb','Readiness check'],['qa','Review calls'],['rep','Check the numbers']],proof:'<b>148</b> complaints (camera 40, technical 27, HIPAA 22); about <b>30%</b> of payments had issues, some found only months later.',copc:['3.3','3.8','3.13'],g:[4,5],now:'Client or interpreter finds the error',after:'Checked before it reaches them'},
+  {t:'No owner, no follow-up',ref:[['onb','Seat & activation'],['pre','Session status'],['cmp','Corrective action'],['sup','Follow up issues'],['pay','Interpreter accepts'],['pay','Fix issues'],['ret','Spot inactivity'],['cli','Request arrives'],['cli','Owner and deadline'],['ret','Reach out']],proof:'<b>46</b> corrective actions not tracked to closure; client requests spread over <b>4</b> channels.',copc:['3.13','3.6','3.1','2.1'],g:[3,4],now:'Issues live in messages and memory',after:'Every issue has an owner and a date'},
   {t:'Interpreters not where the calls are',ref:[['wfm','Forecast demand'],['wfm','Monthly schedule per interpreter'],['wfm','Adjust during the month']],proof:'<b>1 in 4</b> offered calls abandoned, idle hours <b>2.2×</b> talking; schedule fixed for the whole month.',copc:['3.7'],g:[1,2],now:'One fixed schedule for the month',after:'Scheduled by language and hour, adjusted to demand'},
-  {t:'No written routine or targets',ref:[['qa','Coaching session'],['qa','Performance outliers'],['sup','Start-of-day check'],['rep','Weekly review']],proof:'Supervisors spend <b>about half</b> their time on admin; only <b>≈1 in 3</b> required coaching sessions happen.',copc:['3.4','3.5','1.3','2.4'],g:[3,5],now:'Each supervisor works their own way',after:'One approved routine; time for coaching'},
+  {t:'No written routine or targets',ref:[['qa','Coaching session'],['qa','Pick who to coach'],['qa','Performance outliers'],['sup','Start-of-day check'],['rep','Weekly review']],proof:'Supervisors spend <b>about half</b> their time on admin; only <b>≈1 in 3</b> required coaching sessions happen.',copc:['3.4','3.5','1.3','2.4'],g:[3,5],now:'Each supervisor works their own way',after:'One approved routine; time for coaching'},
   {t:'Work depends on one person',ref:[['onb','MasterWord enrolment'],['aut','Built on personal tools'],['aut','Run by one person'],['aut','Cost']],proof:'The working automation runs on <b>1</b> personal, personally paid account with no backup.',copc:['2.6','1.4'],g:[2,5],now:'Stops if one person is away',after:'Company account, runbook, backup person'}];
+ window.ISS=ISS;window.G5=G5;
  const procs=i=>[...new Set(ISS[i].ref.map(r=>r[0]))].map(id=>P.find(p=>p.id===id).t);
  const tot=ISS.reduce((a,x)=>a+x.ref.length,0);const shades=['#4B154A','#5E2A5D','#79417F','#8F5A94','#A576A9','#B48DB8'];
  $('#sumbar').innerHTML=ISS.map((x,i)=>`<i style="width:${x.ref.length/tot*100}%;background:${shades[i]}" data-tip="<b>${i+1}. ${esc(x.t)}</b><br>${x.ref.length} of ${tot} pain points">${i+1} · ${x.ref.length}</i>`).join('');
@@ -558,6 +621,164 @@ $('#pcount').textContent=allSt.filter(s=>s.pain).length;
  $('#va').innerHTML=rows.map(r=>`<div class="rk-row" data-j="${r.p.id}"><span class="nm"><i>${r.i+1}</i>${esc(r.p.t)}</span><div class="bx">${r.w?`<i style="background:#4B154A" data-w="${r.w/mx*100}" data-tip="${r.w} of ${r.p.st.length} steps with waste"></i>`:''}${r.c?`<i style="background:#E3D2E7" data-w="${r.c/mx*100}" data-tip="${r.c} clean steps"></i>`:''}${r.n?`<i class="hatch" data-w="${r.n/mx*100}" data-tip="${r.n} not assessed"></i>`:''}</div><span class="tot">${Math.round(r.w/r.p.st.length*100)}%</span></div>`).join('');
  $('#va').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t)jump(t.dataset.j)});
  setTimeout(()=>document.querySelectorAll('#va .bx i').forEach(i=>i.style.width=i.dataset.w+'%'),150);}
+
+// ---------- Conflicts with COPC / KALAM Way / GPTW ----------
+const KV=['Client Commitment','Integrity','Collaboration','Excellence','Continuous Learning & Adaptability'];
+const GD={Credibility:'Do people trust what leaders say and the information they get?',Respect:'Do people feel supported and developed?',Fairness:'Are pay, schedules and growth fair?',Pride:'Are people proud of their work and the company?',Camaraderie:'Do people feel part of a team?'};
+const FX=[
+ {kw:[['Excellence','Quality rests on copying and checking by hand, so errors slip in.']],gp:[['Credibility','People get numbers from 16 files, not one trusted source.'],['Respect','Supervisor time goes to admin instead of supporting people.']]},
+ {kw:[['Client Commitment','The client or the interpreter finds the problem before we do.'],['Integrity','An interpreter can stay unpaid for months; some call KALAM a "fraud company".']],gp:[['Fairness','Pay problems are not caught; some interpreters wait months to be paid.'],['Pride','The same complaint causes repeat: accuracy, camera, technical.']]},
+ {kw:[['Collaboration','Requests and fixes pass by message across 4 channels with no shared owner.']],gp:[['Credibility','Follow-through depends on memory, so promises can be missed.'],['Fairness','Permanent interpreters get less attention than hourly-paid ones.']]},
+ {kw:[['Client Commitment','1 in 4 offered calls abandoned while interpreters sit idle.']],gp:[['Fairness','Schedule fixed for the month, changed only on request. The interpreter view is not measured.']]},
+ {kw:[['Operations book (missing)','KALAM Way books cover Business Development, Creative and Media Buying, not operations.'],['Continuous Learning & Adaptability','Coaching mostly after a complaint; about 1 in 3 required sessions happen.']],gp:[['Respect','People are not coached and developed on a routine.']]},
+ {kw:[['Collaboration','Knowledge and access sit with one person, not the team.']],gp:[]}];
+const stepOf=(pid,nm)=>allSt.find(s=>s.p.id===pid&&s.s===nm);
+const issSteps=i=>ISS[i].ref.map(r=>stepOf(r[0],r[1])).filter(Boolean);
+const issueOf=s=>ISS.findIndex(x=>x.ref.some(r=>r[0]===s.p.id&&r[1]===s.s));
+{const cAll=[...new Set(ISS.flatMap(x=>x.copc))];const kAll=[...new Set(FX.flatMap(f=>f.kw.map(k=>k[0])))];const gAll=[...new Set(FX.flatMap(f=>f.gp.map(k=>k[0])))];
+ const pc=allSt.filter(s=>s.pain&&s.c).length,pn=allSt.filter(s=>s.pain).length;
+ $('#cfk').innerHTML=[
+  ['COPC',cAll.length,'COPC items in conflict',`${pc} of ${pn} pain points break a COPC item directly`,'k:copc'],
+  ['KALAM Way',kAll.filter(k=>KV.includes(k)).length+' of 5','values the issues work against','Plus: no KALAM Way book for operations','f:K'],
+  ['Great Place to Work',gAll.length+' of 5','trust dimensions at risk','Trust Index not yet measured','f:G']]
+  .map(c=>`<div class="glass cfc" data-o="${c[4]}"><span class="mono">${c[0]}</span><b>${c[1]}</b><span class="t">${c[2]}</span><span class="s">${c[3]}</span></div>`).join('');
+ const cell=(i,k,items)=>`<div class="cfx ${items.length?'':'none'}" data-o="x:${i}|${k}"><span class="cfl">${{C:'COPC',K:'KALAM Way',G:'Great Place to Work'}[k]}</span>${items.length?items.map(t=>`<em>${esc(t)}</em>`).join(''):'<em class="nl">No clear link found</em>'}</div>`;
+ $('#cfm').innerHTML=`<div class="cfh"><span>Issue</span><span>COPC</span><span>KALAM Way</span><span>Great Place to Work</span></div>`+ISS.map((x,i)=>{const n=issSteps(i);const dc=n.filter(s=>s.c).length;
+  return `<div class="cfr"><div class="cfi" data-o="i:${i}"><span class="no">${i+1}</span><b>${esc(x.t)}</b><small>${n.length} pain points · ${dc} break COPC directly</small></div>${cell(i,'C',x.copc.map(c=>c+' '+(COPC[c]||'').replace(' (mapping to confirm)','')))}${cell(i,'K',FX[i].kw.map(k=>k[0]))}${cell(i,'G',FX[i].gp.map(k=>k[0]))}</div>`}).join('');
+ // add KALAM Way + GPTW rows to the issue cards
+ document.querySelectorAll('#iss .ic').forEach((c,i)=>{c.dataset.o='i:'+i;const rs=c.querySelectorAll('.rowx');const last=rs[rs.length-1];
+  last.insertAdjacentHTML('afterend',`<div class="rowx"><span>KALAM WAY</span>${FX[i].kw.map(k=>`<em class="k" data-o="kv:${esc(k[0])}">${esc(k[0])}</em>`).join('')||'<em>—</em>'}</div><div class="rowx"><span>GPTW</span>${FX[i].gp.map(k=>`<em class="k" data-o="gp:${k[0]}">${k[0]}</em>`).join('')||'<em>No clear link</em>'}</div>`);
+  const ids=[...new Set(ISS[i].ref.map(r=>r[0]))];rs[0].querySelectorAll('em').forEach((e,j)=>e.dataset.o='p:'+ids[j]);
+  rs[1].querySelectorAll('em').forEach((e,j)=>e.dataset.o='g:'+ISS[i].g[j]);rs[2].querySelectorAll('em').forEach((e,j)=>e.dataset.o='c:'+ISS[i].copc[j]);});
+ document.querySelectorAll('#sumbar i').forEach((e,i)=>e.dataset.o='i:'+i);}
+
+// ---------- Drill-down: tap anything ----------
+const EVL={D:'Data',S:'Management description',N:'Not assessed'};
+const stepRow=s=>{const i=issueOf(s);return `<div class="dst" data-o="s:${s.p.id}|${esc(s.s)}"><div class="dsh"><b>${esc(s.s)}</b><small>${esc(s.p.t)} · ${esc(s.who)}</small></div>
+ ${s.pain?`<p class="dp">${esc(s.pain)}</p>`:''}<div class="dtg">${s.w.map(k=>`<span class="mk w">${k}</span>`).join('')}${isHot(s)?mkA(s.a):''}${s.c?`<span class="mk c">C ${s.c[0]}</span>`:''}${i>-1?`<span class="dis">Issue ${i+1}</span>`:''}<span class="dev ${s.ev}">${EVL[s.ev]}</span></div></div>`};
+const list=(arr,empty)=>arr.length?`<div class="dls">${arr.map(stepRow).join('')}</div>`:`<p class="dmu">${empty||'Nothing found.'}</p>`;
+const kv=(l,v)=>`<div class="dkv"><span>${l}</span><div>${v}</div></div>`;
+const chip=(o,t)=>`<em class="dch" data-o="${o}">${esc(t)}</em>`;
+const stats=a=>`<div class="dsg">${a.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+const procChips=ids=>[...new Set(ids)].map(id=>chip('p:'+id,P.find(p=>p.id===id).t)).join('');
+const fwBlock=i=>kv('COPC',ISS[i].copc.map(c=>chip('c:'+c,c+' '+(COPC[c]||''))).join(''))+kv('KALAM Way',FX[i].kw.map(k=>`<p>${chip('kv:'+k[0],k[0])} ${esc(k[1])}</p>`).join('')||'—')+kv('Great Place to Work',FX[i].gp.map(k=>`<p>${chip('gp:'+k[0],k[0])} ${esc(k[1])}</p>`).join('')||'No clear link found');
+const OPEN={
+ p(id){const p=P.find(x=>x.id===id),i=P.indexOf(p),st=p.st,b=window.BEN&&BEN[id],is=ISS.map((x,k)=>x.ref.some(r=>r[0]===id)?k:-1).filter(k=>k>-1);
+  return [`${i+1}. ${p.t}`,p.f,stats([[st.length,'steps'],[st.filter(s=>s.pain).length,'pain points'],[st.filter(s=>s.c).length,'COPC conflicts'],[st.filter(s=>s.ev==='N').length,'not assessed']])+
+  kv('Feeds issues',is.map(k=>chip('i:'+k,(k+1)+'. '+ISS[k].t)).join('')||'—')+kv('Goals',(GM[id]||[]).map(n=>chip('g:'+n,n+'. '+G5[n-1])).join('')+(WHY[id]?`<p class="dmu">Fixing it gives: ${esc(WHY[id])}</p>`:''))+
+  (b?kv('Today',esc(b.now))+kv('After',esc(b.after))+kv('Measured by',esc(b.m))+kv('Starting point',`<b>${esc(b.base)}</b> · target awaiting approval`):'')+kv('Open question',esc(p.q))+
+  `<h4>All steps</h4>`+list(st.map(s=>({...s,p})))+`<button class="dbt" data-map="${id}">Show on the process map</button>`]},
+ s(v){const [id,nm]=v.split('|');const s=stepOf(id,nm);if(!s)return;const i=issueOf(s);
+  return [s.s,`${s.p.t} · ${s.who}`,(s.pain?`<p class="dp big">${esc(s.pain)}</p>`:'<p class="dmu">No pain point recorded on this step.</p>')+
+  kv('Evidence',`<span class="dev ${s.ev}">${EVL[s.ev]}</span>`)+(s.d?kv('Source / detail',s.d):'')+
+  kv('Lean waste',s.w.map(k=>chip('w:'+k,W[k][0]+': '+W[k][1])).join('')||'None found')+kv('What it needs',s.a?chip('a:'+s.a,A[s.a][1]+': '+A[s.a][2]):'—')+
+  (s.c?kv('COPC conflict',`${chip('c:'+s.c[0],s.c[0]+' '+(COPC[s.c[0]]||''))}<p>${esc(s.c[1])}</p>`):'')+
+  (i>-1?kv('Part of issue',chip('i:'+i,(i+1)+'. '+ISS[i].t))+`<h4>Framework conflicts of this issue</h4>`+fwBlock(i):'')+kv('Process',chip('p:'+s.p.id,s.p.t))]},
+ i(v){const i=+v,x=ISS[i],n=issSteps(i);return [`Issue ${i+1}: ${x.t}`,`${n.length} pain points in ${new Set(n.map(s=>s.p.id)).size} processes`,
+  `<p class="dp big">${x.proof}</p>`+kv('Today',esc(x.now))+kv('After',esc(x.after))+kv('Goals',x.g.map(g=>chip('g:'+g,g+'. '+G5[g-1])).join(''))+kv('Processes',procChips(n.map(s=>s.p.id)))+
+  `<h4>Conflicts</h4>`+fwBlock(i)+`<h4>The ${n.length} pain points</h4>`+list(n)]},
+ x(v){const [i,k]=v.split('|');const x=ISS[+i],n=issSteps(+i);const nm={C:'COPC',K:'KALAM Way',G:'Great Place to Work'}[k];
+  const body=k==='C'?x.copc.map(c=>{const d=n.filter(s=>s.c&&s.c[0]===c);return kv(chip('c:'+c,c),`<b>${esc(COPC[c]||'')}</b>${d.map(s=>`<p>${esc(s.s)}: ${esc(s.c[1])}</p>`).join('')||'<p class="dmu">Linked through the issue, not a single step.</p>'}`)}).join('')
+   :(k==='K'?FX[+i].kw:FX[+i].gp).map(e=>kv(chip((k==='K'?'kv:':'gp:')+e[0],e[0]),esc(e[1])+(k==='G'&&GD[e[0]]?`<p class="dmu">Survey question: ${GD[e[0]]}</p>`:''))).join('')||'<p class="dmu">No clear link found.</p>';
+  return [`${nm} × issue ${+i+1}`,x.t,body+(k!=='C'?'<p class="dmu">Our reading, to confirm with management.</p>':'')+`<h4>Pain points behind it</h4>`+list(k==='C'?n.filter(s=>s.c):n)]},
+ w(k){const st=allSt.filter(s=>s.w.includes(k));return [`Lean waste: ${W[k][0]}`,W[k][1],stats([[st.length,'steps'],[new Set(st.map(s=>s.p.id)).size,'processes']])+kv('Processes',procChips(st.map(s=>s.p.id)))+list(st)]},
+ a(k){const st=allSt.filter(s=>isHot(s)&&s.a===k);return [A[k][1],A[k][2],stats([[st.length,'steps to fix']])+(k==='ai'?'<p class="dmu">AI never decides on its own: a person checks and decides.</p>':'')+list(st)]},
+ c(c){const st=allSt.filter(s=>s.c&&s.c[0]===c),is=ISS.map((x,k)=>x.copc.includes(c)?k:-1).filter(k=>k>-1);
+  return [`COPC ${c}`,COPC[c]||'',stats([[st.filter(s=>s.ev!=='N').length,'gaps seen'],[st.filter(s=>s.ev==='N').length,'not assessed']])+kv('Issues',is.map(k=>chip('i:'+k,(k+1)+'. '+ISS[k].t)).join('')||'—')+
+  st.map(s=>kv(chip('s:'+s.p.id+'|'+s.s,s.s),`<small>${esc(s.p.t)}</small><p>${esc(s.c[1])}</p>`)).join('')+'<p class="dmu">Our internal reading of COPC CX Standard R8.0, not an official COPC assessment.</p>']},
+ g(n){n=+n;const ps=Object.keys(GM).filter(id=>GM[id].includes(n)),is=ISS.map((x,k)=>x.g.includes(n)?k:-1).filter(k=>k>-1);const st=allSt.filter(s=>s.pain&&ps.includes(s.p.id));
+  return [`Goal ${n}: ${G5[n-1]}`,'One of the 5 company goals agreed with management',stats([[is.length,'issues'],[ps.length,'processes'],[st.length,'pain points in the way']])+kv('Issues',is.map(k=>chip('i:'+k,(k+1)+'. '+ISS[k].t)).join(''))+kv('Processes',procChips(ps))+(n===1?'<p class="dmu">Growth is measured as more talking minutes with the current team.</p>':'')+list(st)]},
+ kv(v){const is=FX.map((f,k)=>f.kw.find(e=>e[0]===v)?k:-1).filter(k=>k>-1);return [`KALAM Way: ${v}`,KV.includes(v)?'KALAM Way value':'KALAM Way gap',is.map(k=>kv(chip('i:'+k,(k+1)+'. '+ISS[k].t),esc(FX[k].kw.find(e=>e[0]===v)[1]))).join('')+'<p class="dmu">Our reading, to confirm with management.</p>']},
+ gp(v){const is=FX.map((f,k)=>f.gp.find(e=>e[0]===v)?k:-1).filter(k=>k>-1);return [`Great Place to Work: ${v}`,GD[v]||'',is.map(k=>kv(chip('i:'+k,(k+1)+'. '+ISS[k].t),esc(FX[k].gp.find(e=>e[0]===v)[1]))).join('')+'<p class="dmu">Trust Index not yet measured. This shows where the issue is likely to be felt.</p>']},
+ f(k){if(k==='K')return ['KALAM Way','Values: '+KV.join(', '),KV.concat(['Operations book (missing)']).map(v=>{const n=FX.filter(f=>f.kw.some(e=>e[0]===v)).length;return kv(chip('kv:'+v,v),n?`${n} issue${n>1?'s':''}`:'<span class="dmu">No conflict found</span>')}).join('')];
+  return ['Great Place to Work','5 trust dimensions',Object.keys(GD).map(v=>{const n=FX.filter(f=>f.gp.some(e=>e[0]===v)).length;return kv(chip('gp:'+v,v),(n?`${n} issue${n>1?'s':''}`:'<span class="dmu">No link found</span>')+`<p class="dmu">${GD[v]}</p>`)}).join('')+'<p class="dmu">Trust Index not yet measured.</p>']},
+ k(t){const F={proc:[null,'All processes'],steps:[s=>1,'All steps'],pain:[s=>s.pain,'All pain points'],copc:[s=>s.c,'All COPC conflicts'],na:[s=>s.ev==='N','Steps not assessed'],waste:[s=>s.w.length,'Steps with Lean waste']};
+  if(t==='proc')return ['Processes mapped',P.length+' processes',P.map((p,i)=>kv(chip('p:'+p.id,(i+1)+'. '+p.t),`${p.st.filter(s=>s.pain).length} pain points · ${p.st.length} steps`)).join('')];
+  const st=allSt.filter(F[t][0]);return [F[t][1],st.length+' steps',(t==='na'?'<p class="dmu">These need data or an answer from management before they can be judged.</p>':'')+list(st)]},
+ e(l){const st=allSt.filter(s=>s.ev===l);return ['Evidence: '+EVL[l],st.length+' steps',list(st)]},
+ h(v){const [id,col]=v.split('|');const p=P.find(x=>x.id===id);const fn={pain:s=>s.pain,auto:s=>isHot(s)&&(s.a==='rule'||s.a==='ai'),c:s=>s.c,na:s=>s.ev==='N'}[col]||(s=>s.w.includes(col));
+  const lab={pain:'Pain points',auto:'Automation needed',c:'COPC conflicts',na:'Not assessed'}[col]||('Waste: '+W[col][0]);return [lab,p.t,list(p.st.filter(fn).map(s=>({...s,p})))+`<button class="dbt" data-map="${id}">Show on the process map</button>`]},
+ b(k){const ps=Object.keys(BEN).filter(id=>BEN[id].k.includes(k));return ['Benefit: '+BK[k][0],BK[k][1],ps.map(id=>kv(chip('p:'+id,P.find(p=>p.id===id).t),`${esc(BEN[id].after)}<p class="dmu">Measured by ${esc(BEN[id].m)} · starting point ${esc(BEN[id].base)}</p>`)).join('')+'<p class="dmu">No money values: targets are set after management approval.</p>']},
+ t(n){const tl=document.querySelectorAll('#tiles .tile')[+n];const ids=TL[+n]||[];return [tl.querySelector('h3').textContent,'Data behind the pain',`<div class="dtile">${tl.innerHTML}</div>`+kv('Processes',procChips(ids))+`<h4>Pain points on those processes</h4>`+list(allSt.filter(s=>s.pain&&ids.includes(s.p.id)))]}
+};
+const TL=[['wfm'],['wfm'],['qa'],['del','cmp'],['onb','ret'],['cmp'],['pre'],['rep','sup'],['pay']];
+
+// ---------- Action list: what, how, who, what we need ----------
+// ph: 0 Now, 1 Next, 2 Later (proposed order; dates set after approval). a: automation type. Figures only from the map above.
+const ACT=[
+ {i:1,ph:0,t:'Check payments before upload',how:'Compare the hours report with the uploaded tasks and flag missing or wrong amounts before day 7.',own:'WFM + Invoicing',need:'Invoicing shares the task export each cycle',m:'Payment issues per cycle',base:'About 30%, last 3 cycles (management estimate)',a:'rule',ref:[['pay','Upload tasks (day 7)']]},
+ {i:1,ph:0,t:'Monthly unpaid-interpreter list',how:'Each cycle, list interpreters who worked but have no accepted payment, and call them before they raise it.',own:'ACM',need:'None: uses existing files',m:'Issues found by us vs raised by interpreters',base:'TBM (some found 3–4 months later)',a:'rule',ref:[['pay','Unpaid interpreter noticed']]},
+ {i:2,ph:0,t:'One issue log with owner and date',how:'Payment fixes, corrective actions and client requests go in one log; each item gets an owner and a due date.',own:'ACMs, QA, Account',need:'Agree the tool (for example the program monday.com workspace)',m:'Open items past due date',base:'46 corrective actions with no closure tracking',a:'rule',ref:[['cmp','Corrective action'],['pay','Fix issues'],['sup','Follow up issues']]},
+ {i:2,ph:0,t:'Weekly inactive list, permanent interpreters included',how:'Flag every interpreter with no calls for a set number of days, call them back and record the reason.',own:'Supervisors + ACM',need:'Agree the inactivity rule (number of days)',m:'Inactive interpreters reactivated per month',base:'10 of 79 inactive (one team, 3 Nov)',a:'rule',ref:[['ret','Spot inactivity'],['ret','Reach out']]},
+ {i:4,ph:0,t:'Write the supervisor daily routine',how:'Write the day with supervisors and ACMs (plan, check numbers, fix what is off, weekly review) in the KALAM Way book format.',own:'Operations management',need:'Approve the routine',m:'Supervisor time on admin',base:'About 50% (management estimate)',a:'proc',ref:[['sup','Start-of-day check']]},
+ {i:5,ph:0,t:'Move the MasterWord automation to a company account',how:'Company account, a short runbook and a named backup person.',own:'Operations + IT',need:'A company account and a backup person',m:'Automations with an owner and a backup',base:'0 of 1',a:'proc',ref:[['onb','MasterWord enrolment'],['aut','Run by one person'],['aut','Cost']]},
+ {i:0,ph:1,t:'One source for the daily numbers',how:'Bring Incorta, Kalam, Zoho and Transparent data into one place that refreshes by itself (the IMS performance dashboard proposal).',own:'Reporting / BI',need:'Approve the dashboard proposal and data access',m:'Report files in use; hours building reports',base:'16 files',a:'rule',ref:[['rep','Export from systems'],['rep','Combine in files'],['sup','Pull numbers']]},
+ {i:1,ph:1,t:'Check the numbers before reports go out',how:'Automatic checks for missing VTO and log-out updates before the performance and client reports are sent.',own:'Reporting + WFM',need:'WFM sends updates to one place',m:'Corrections after a report is sent',base:'TBM',a:'rule',ref:[['rep','Check the numbers']]},
+ {i:1,ph:1,t:'Pre-shift tech checklist',how:'A 2-minute check of camera, audio and connection before each shift; problems go to the supervisor.',own:'Supervisors',need:'Approve the checklist',m:'Camera + technical complaints',base:'Camera 40, technical 27 (of 148)',a:'rule',ref:[['del','Pre-shift tech check']]},
+ {i:1,ph:1,t:'Test call before the first live call',how:'A short test call with a supervisor or QA after the onboarding session, before production.',own:'Onboarding + QA',need:'Agree who runs the test',m:'Complaints on new interpreters',base:'TBM (no check today)',a:'proc',ref:[['onb','Readiness check']]},
+ {i:1,ph:1,t:'Regular quality sample, not only complaints',how:'Review a set number of calls per interpreter each month where recording is allowed; AI suggests who to review, QA decides.',own:'QA',need:'Confirm which clients allow recording (HIPAA)',m:'Calls reviewed per interpreter per month',base:'TBM (mostly complaint-driven)',a:'ai',ref:[['qa','Review calls'],['qa','Pick who to coach']]},
+ {i:0,ph:1,t:'One status list for pre-scheduled sessions',how:'One date format and clear statuses, including "missed"; monthly count built from it.',own:'Scheduling',need:'Agree the status list',m:'% sessions delivered; missed sessions',base:'493 pending, 693 cancelled of 3,510 rows',a:'rule',ref:[['pre','Entered in the sheet'],['pre','Session status'],['pre','Monthly count']]},
+ {i:2,ph:1,t:'One intake for client requests',how:'Requests from Zoom, Slack, Teams and email are copied into the issue log with an owner and deadline.',own:'Account management',need:'Agreement from account managers',m:'Requests closed on time',base:'TBM (no single view today)',a:'rule',ref:[['cli','Request arrives'],['cli','Owner and deadline']]},
+ {i:4,ph:1,t:'Approve targets and a weekly review',how:'Targets for the key measures on this page, reviewed weekly against one source.',own:'Management',need:'Approve the targets',m:'Measures with an approved target',base:'Targets not yet approved',a:'proc',ref:[['rep','Weekly review']]},
+ {i:4,ph:1,t:'Coaching on a routine, not only after complaints',how:'Approve the performance playbook (v0.2) and plan coaching for every interpreter.',own:'Supervisors + HR',need:'Approve the playbook',m:'Coaching done vs required',base:'48 of 156 (Oct, one team)',a:'ppl',ref:[['qa','Coaching session'],['qa','Performance outliers']]},
+ {i:5,ph:1,t:'Add an AI and data check to automation approval',how:'When management approves a plan, also confirm where the data goes (HIPAA), who owns it and who is the backup.',own:'Management + IT',need:'Sign off the checklist',m:'New automations approved with the check',base:'No written review today',a:'proc',ref:[['aut','Built on personal tools']]},
+ {i:3,ph:2,t:'Measure calls by language and hour',how:'Offered, answered and abandoned calls by language and hour, next to interpreters logged in.',own:'WFM',need:'Data extract by language and hour',m:'% abandoned by language and hour',base:'25% (all clients, 1 Oct – 8 Nov)',a:'rule',ref:[['wfm','Forecast demand']]},
+ {i:3,ph:2,t:'Schedule by language and hour, adjust mid-month',how:'Build the monthly schedule from the demand pattern; AI suggests changes, WFM decides.',own:'WFM',need:'Approve changing the fixed monthly schedule',m:'% abandoned; idle vs talking hours',base:'Idle 29,348 h vs talking 13,138 h',a:'ai',ref:[['wfm','Monthly schedule per interpreter'],['wfm','Adjust during the month']]}];
+{const PH=['Now','Next','Later'],PHS=['Start first: no new tools needed','After the first wins','Needs data first'];const sh=['#4B154A','#5E2A5D','#79417F','#8F5A94','#A576A9','#B48DB8'];
+ const needs=[...new Set(ACT.map(a=>a.need).filter(n=>!/^None/.test(n)))];
+ const html=`<section id="plan"><div class="wrap"><span class="mono">The plan</span><h2>What we will do, how, and what we need from you</h2>
+ <p class="lead">${ACT.length} actions answer the 6 issues. Tap any action for how, who, the measure and its starting point.</p>
+ <div class="pq">${[['What will we do?',ACT.length+' actions','k:act'],['How?','4 steps, in order','k:how'],['Who?',new Set(ACT.map(a=>a.own)).size+' owners','k:own'],['What do you need from us?',needs.length+' decisions','k:need'],['How will we know?','1 measure per action','k:meas']].map(q=>`<div class="glass pqc" data-o="${q[2]}"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('')}</div>
+ <div class="hw">${[['1','Measure','Know the starting point'],['2','Write the process','One agreed way'],['3','Simple rules','Checks run by themselves'],['4','AI suggests','A person decides']].map(h=>`<div class="glass hwc" data-o="k:how"><i>${h[0]}</i><b>${h[1]}</b><span>${h[2]}</span></div>`).join('<span class="hwa">→</span>')}</div>
+ <div class="lanes">${PH.map((p,k)=>`<div class="glass lane"><h3>${p}<small>${PHS[k]}</small></h3>${ACT.map((a,j)=>a.ph===k?`<div class="ac" data-o="ac:${j}" style="border-left-color:${sh[a.i]}"><span class="ai">Issue ${a.i+1}</span><b>${esc(a.t)}</b><small>${esc(a.own)}</small></div>`:'').join('')}</div>`).join('')}</div>
+ <p class="note">Now, Next and Later are a proposed order. Dates and targets are set after management approval. Every action is a proposal; the MasterWord automation itself is in progress. No money values.</p>
+ </div></section>`;
+ document.getElementById('conf').insertAdjacentHTML('afterend',html);
+ const row=(a,j)=>`<div class="dst" data-o="ac:${j}"><div class="dsh"><b>${esc(a.t)}</b><small>${['Now','Next','Later'][a.ph]} · ${esc(a.own)} · Issue ${a.i+1}</small></div></div>`;
+ Object.assign(OPEN,{
+  ac(v){const a=ACT[+v];const st=a.ref.map(r=>stepOf(r[0],r[1])).filter(Boolean);
+   return [a.t,`${['Now','Next','Later'][a.ph]} · Issue ${a.i+1}: ${ISS[a.i].t}`,kv('How',esc(a.how))+kv('Who',esc(a.own))+kv('We need',esc(a.need))+kv('Type',chip('a:'+a.a,A[a.a][1]))+kv('Measured by',esc(a.m))+kv('Starting point',`<b>${esc(a.base)}</b> · target awaiting approval`)+kv('Issue',chip('i:'+a.i,(a.i+1)+'. '+ISS[a.i].t))+kv('Goals',ISS[a.i].g.map(g=>chip('g:'+g,g+'. '+G5[g-1])).join(''))+kv('COPC',[...new Set(st.filter(s=>s.c).map(s=>s.c[0]))].map(c=>chip('c:'+c,c+' '+(COPC[c]||''))).join('')||'—')+`<h4>Pain points it removes</h4>`+list(st)]}});
+ const K0=OPEN.k;OPEN.k=t=>{
+  if(t==='act')return ['All actions',ACT.length+' actions',['Now','Next','Later'].map((p,k)=>`<h4>${p}</h4><div class="dls">${ACT.map((a,j)=>a.ph===k?row(a,j):'').join('')}</div>`).join('')];
+  if(t==='need')return ['What we need from management',needs.length+' decisions or approvals',needs.map(n=>kv('Decision',`<b>${esc(n)}</b><p>${ACT.map((a,j)=>a.need===n?chip('ac:'+j,a.t):'').join('')}</p>`)).join('')];
+  if(t==='own')return ['Who owns what','By owner',[...new Set(ACT.map(a=>a.own))].map(o=>kv(esc(o),ACT.map((a,j)=>a.own===o?chip('ac:'+j,a.t):'').join(''))).join('')];
+  if(t==='meas')return ['How we will know it worked','Measure and starting point for each action',ACT.map((a,j)=>kv(chip('ac:'+j,a.t),`${esc(a.m)}<p class="dmu">Starting point: ${esc(a.base)}</p>`)).join('')+'<p class="dmu">TBM = to be measured. Targets are set after approval.</p>'];
+  if(t==='how')return ['How we will do it','The same 4 steps for every action',[['Measure','Know the starting point first. Where it says TBM, we collect it before changing anything.'],['Write the process','One agreed way of working, written down (KALAM Way format for operations).'],['Simple rules','Checks and lists that run the same way every time.'],['AI suggests','Only where reading or sorting helps. A person always decides.']].map((h,i)=>kv((i+1)+'. '+h[0],h[1])).join('')+Object.keys(A).map(k=>kv(chip('a:'+k,A[k][1]),ACT.filter(a=>a.a===k).length+' actions')).join('')];
+  return K0(t)};
+}
+
+document.body.insertAdjacentHTML('beforeend','<div id="dov"></div><aside id="dr" role="dialog" aria-modal="true"><button id="drx" aria-label="Close">×</button><button id="drb" aria-label="Back">‹ Back</button><span class="mono" id="drs"></span><h2 id="drt"></h2><div id="drc"></div></aside>');
+{const dr=$('#dr'),ov=$('#dov');const hist=[];const emb=window.parent!==window;
+ const show=(o,y,push=true)=>{const i=o.indexOf(':'),t=o.slice(0,i),v=o.slice(i+1);const r=OPEN[t]&&OPEN[t](v);if(!r)return;
+  if(push)hist.push(o);$('#drb').style.display=hist.length>1?'':'none';$('#drt').textContent=r[0];$('#drs').textContent=r[1];$('#drc').innerHTML=r[2];dr.scrollTop=0;
+  if(emb&&y!=null){dr.style.top=Math.max(8,y-80)+'px';ov.style.height=document.documentElement.scrollHeight+'px'}
+  dr.classList.add('on');ov.classList.add('on')};
+ const close=()=>{dr.classList.remove('on');ov.classList.remove('on');hist.length=0};
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#drx')||e.target===ov){close();return}
+  if(e.target.closest('#drb')){hist.pop();show(hist[hist.length-1],null,false);return}
+  const m=e.target.closest('[data-map]');if(m){close();jump(m.dataset.map);return}
+  const el=e.target.closest('[data-o],[data-j]');if(!el||e.target.closest('#filters'))return;
+  e.stopPropagation();e.preventDefault();const inDr=!!e.target.closest('#dr');
+  show(el.dataset.o||('p:'+el.dataset.j),inDr?null:e.pageY,true);},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
+// tag everything that has no handle yet
+{$('#nsteps').textContent=allSt.length;
+ document.querySelectorAll('#kpis .kpi').forEach((k,i)=>k.dataset.o='k:'+['proc','steps','pain','copc','na'][i]);
+ const lg=document.querySelectorAll('#legend>span');const lk=['k:pain','k:waste',...Object.keys(A).map(a=>'a:'+a),'k:copc','k:na'];lg.forEach((s,i)=>lk[i]&&(s.dataset.o=lk[i]));
+ document.querySelectorAll('#wbars .wb').forEach(b=>b.dataset.o='w:'+b.querySelector('.mk').textContent);
+ document.querySelectorAll('#dl>div').forEach((d,i)=>d.dataset.o='a:'+['rule','ai','proc','ppl'][i]);
+ document.querySelectorAll('#lw .lwc').forEach((c,i)=>c.dataset.o='w:'+Object.keys(W)[i]);
+ document.querySelectorAll('#cbars .rk-row').forEach(r=>{r.dataset.o='c:'+r.querySelector('.nm i').textContent;r.style.cursor='pointer'});
+ document.querySelectorAll('#cl .cr').forEach(r=>r.dataset.o='c:'+r.querySelector('.id').firstChild.textContent.trim());
+ document.querySelectorAll('#goals .gc').forEach((g,i)=>g.dataset.o='g:'+(i+1));
+ document.querySelectorAll('#benefits .bkc').forEach((g,i)=>g.dataset.o='b:'+Object.keys(BK)[i]);
+ document.querySelectorAll('#tiles .tile').forEach((t,i)=>t.dataset.o='t:'+i);
+ document.querySelectorAll('#strip .sr').forEach((r,i)=>r.querySelectorAll('.dt').forEach((d,j)=>d.dataset.o='s:'+P[i].id+'|'+P[i].st[j].s));
+ const wk=Object.keys(W),cols=['pain',null,...wk,null,'auto','c','na'];
+ document.querySelectorAll('#hmt tbody tr').forEach(tr=>{const id=tr.querySelector('[data-j]').dataset.j;[...tr.children].slice(1).forEach((td,j)=>{if(cols[j]&&td.textContent.trim())td.dataset.o='h:'+id+'|'+cols[j]})});
+ const tagSteps=()=>document.querySelectorAll('#procs .st').forEach(st=>{st.querySelectorAll('.mk.w').forEach(m=>m.dataset.o='w:'+m.textContent);st.querySelectorAll('.mk.c').forEach(m=>m.dataset.o='c:'+m.textContent.replace('C ',''));});
+ tagSteps();new MutationObserver(tagSteps).observe($('#procs'),{childList:true});}
 
 if(window.parent!==window&&window.ResizeObserver){new ResizeObserver(()=>{try{parent.fitAi&&parent.fitAi()}catch(e){}}).observe(document.body)}
 </script>
